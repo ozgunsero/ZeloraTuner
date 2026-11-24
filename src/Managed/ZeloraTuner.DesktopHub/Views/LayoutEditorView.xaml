@@ -1,0 +1,264 @@
+<UserControl x:Class="ZeloraTuner.DesktopHub.Views.LayoutEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:ZeloraTuner.DesktopHub.Infrastructure"
+             xmlns:r="clr-namespace:ZeloraTuner.DesktopHub.Rendering"
+             xmlns:core="clr-namespace:ZeloraTuner.Core.Layout;assembly=ZeloraTuner.Core"
+             x:Name="Self">
+    <UserControl.Resources>
+        <Style x:Key="NumBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Margin" Value="0,0,6,0" />
+        </Style>
+
+        <!-- Properties shared by every widget -->
+        <DataTemplate x:Key="CommonProps">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Position}" />
+                <UniformGrid Columns="2">
+                    <TextBox Style="{StaticResource NumBox}" Text="{Binding X, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                    <TextBox Text="{Binding Y, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Size}" />
+                <UniformGrid Columns="2">
+                    <TextBox Style="{StaticResource NumBox}" Text="{Binding Width, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                    <TextBox Text="{Binding Height, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Label}" />
+                <TextBox Text="{Binding Label, Converter={StaticResource EmptyToNull}, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_FontSize}" />
+                <Slider Minimum="8" Maximum="48" Value="{Binding FontSize}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Color}" />
+                <DockPanel>
+                    <Border DockPanel.Dock="Right" Width="30" Height="30" CornerRadius="6" Margin="6,0,0,0" BorderThickness="1"
+                            BorderBrush="{StaticResource CardBorderBrush}" Background="{Binding Color, Converter={StaticResource HexToBrush}}" />
+                    <TextBox Text="{Binding Color, Converter={StaticResource EmptyToNull}, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                </DockPanel>
+                <WrapPanel Margin="0,10,0,0">
+                    <CheckBox Content="{loc:Tr Prop_ShowLabel}" IsChecked="{Binding ShowLabel}" Margin="0,0,12,0" />
+                    <CheckBox Content="{loc:Tr Prop_Visible}" IsChecked="{Binding Visible}" />
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- Type specific properties (implicit templates) -->
+        <DataTemplate DataType="{x:Type core:TextWidget}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Metric}" />
+                <ComboBox ItemsSource="{Binding DataContext.MetricOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding Metric}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Format}" />
+                <TextBox Text="{Binding Format, Converter={StaticResource EmptyToNull}, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Align}" />
+                <ComboBox ItemsSource="{Binding DataContext.AlignOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding Align}" />
+                <CheckBox Margin="0,10,0,0" Content="{loc:Tr Prop_ShowUnit}" IsChecked="{Binding ShowUnit}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type core:ProgressBarWidget}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Metric}" />
+                <ComboBox ItemsSource="{Binding DataContext.MetricOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding Metric}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Range}" />
+                <UniformGrid Columns="2">
+                    <TextBox Style="{StaticResource NumBox}" Text="{Binding Min, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                    <TextBox Text="{Binding Max, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Format}" />
+                <TextBox Text="{Binding Format, Converter={StaticResource EmptyToNull}, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                <CheckBox Margin="0,10,0,0" Content="{loc:Tr Prop_ShowValue}" IsChecked="{Binding ShowValue}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type core:SparklineWidget}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Metric}" />
+                <ComboBox ItemsSource="{Binding DataContext.MetricOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding Metric}" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_HistorySeconds}" />
+                <Slider Minimum="5" Maximum="120" Value="{Binding HistorySeconds}" TickFrequency="5" IsSnapToTickEnabled="True" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_RangeAuto}" />
+                <UniformGrid Columns="2">
+                    <TextBox Style="{StaticResource NumBox}" Text="{Binding Min, Converter={StaticResource NullableDouble}, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                    <TextBox Text="{Binding Max, Converter={StaticResource NullableDouble}, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                </UniformGrid>
+                <WrapPanel Margin="0,10,0,0">
+                    <CheckBox Content="{loc:Tr Prop_Fill}" IsChecked="{Binding Fill}" Margin="0,0,12,0" />
+                    <CheckBox Content="{loc:Tr Prop_ShowValue}" IsChecked="{Binding ShowValue}" />
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type core:FrameTimeGraphWidget}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_HistoryFrames}" />
+                <Slider Minimum="60" Maximum="1200" Value="{Binding HistoryFrames}" TickFrequency="20" IsSnapToTickEnabled="True" />
+                <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_MaxMs}" />
+                <TextBox Text="{Binding MaxMs, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                <WrapPanel Margin="0,10,0,0">
+                    <CheckBox Content="{loc:Tr Prop_ShowStutters}" IsChecked="{Binding ShowStutters}" Margin="0,0,12,0" />
+                    <CheckBox Content="{loc:Tr Prop_ShowReferenceLines}" IsChecked="{Binding ShowReferenceLines}" />
+                </WrapPanel>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type core:BottleneckWidget}">
+            <CheckBox Margin="0,10,0,0" Content="{loc:Tr Prop_ShowDetails}" IsChecked="{Binding ShowDetails}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Layout library + palette ============ -->
+        <Border Style="{StaticResource GlassCard}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource IconButton}" Content="&#xE710;" ToolTip="{loc:Tr Editor_NewLayout}" Command="{Binding NewLayoutCommand}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE8C8;" Margin="4,0" ToolTip="{loc:Tr Editor_DuplicateLayout}" Command="{Binding DuplicateLayoutCommand}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="{loc:Tr Editor_DeleteLayout}" Command="{Binding DeleteLayoutCommand}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr Editor_Layouts}" VerticalAlignment="Center" />
+                </DockPanel>
+                <UniformGrid DockPanel.Dock="Top" Columns="2" Margin="0,0,0,8">
+                    <Button Style="{StaticResource GhostButton}" Margin="0,0,4,0" Command="{Binding ImportCommand}" Content="{loc:Tr Editor_Import}" />
+                    <Button Style="{StaticResource GhostButton}" Margin="4,0,0,0" Command="{Binding ExportCommand}" Content="{loc:Tr Editor_Export}" />
+                </UniformGrid>
+                <StackPanel DockPanel.Dock="Bottom">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr Editor_AddWidget}" Margin="0,12,0,6" />
+                    <ItemsControl ItemsSource="{Binding Palette}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource GhostButton}" Margin="0,2" HorizontalContentAlignment="Left"
+                                        Command="{Binding DataContext.AddWidgetCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Kind}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="{Binding Glyph}" Foreground="{StaticResource OrangeBrush}" Width="24" />
+                                        <TextBlock Text="{Binding Name}" Margin="6,0,0,0" FontWeight="Normal" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Layouts}" SelectedItem="{Binding SelectedLayout}" Background="Transparent" BorderThickness="0"
+                         ItemContainerStyle="{StaticResource ListRow}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Style="{StaticResource MetricLabel}">
+                                    <Run Text="{Binding Canvas.Width, Mode=OneWay}" /><Run Text=" × " /><Run Text="{Binding Canvas.Height, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Widgets.Count, Mode=OneWay}" /><Run Text=" widget" />
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ============ Canvas ============ -->
+        <DockPanel Grid.Column="1" Margin="6">
+            <StackPanel DockPanel.Dock="Top" Margin="4,0,4,8">
+                <TextBlock Style="{StaticResource PageTitle}" Text="{loc:Tr Nav_LayoutEditor}" />
+                <DockPanel Margin="0,6,0,0">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <CheckBox Content="{loc:Tr Editor_ShowGrid}" IsChecked="{Binding ShowGrid}" Margin="0,0,12,0" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE7A7;" ToolTip="{loc:Tr Editor_Undo}" Command="{Binding UndoCommand}" />
+                        <Button Style="{StaticResource IconButton}" Content="&#xE7A6;" Margin="4,0,8,0" ToolTip="{loc:Tr Editor_Redo}" Command="{Binding RedoCommand}" />
+                        <Button Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" FontSize="13" Margin="0,0,8,0" />
+                                <TextBlock Text="{loc:Tr Editor_Save}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBox Width="260" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold"
+                             Text="{Binding SelectedLayout.Name, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+                </DockPanel>
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource PageSubtitle}" Margin="6,8,6,0" Text="{loc:Tr Editor_Hint}" />
+            <Border CornerRadius="16" Background="{StaticResource GameSceneBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1" ClipToBounds="True">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <r:OverlayCanvas x:Name="Canvas" Margin="28" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                     Layout="{Binding SelectedLayout}" Live="{Binding Live}" IsEditable="True"
+                                     ShowGrid="{Binding ShowGrid}" SelectedWidget="{Binding SelectedWidget}" />
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+
+        <!-- ============ Properties ============ -->
+        <Border Grid.Column="2" Style="{StaticResource GlassCard}" Padding="12">
+            <TabControl Background="Transparent" BorderThickness="0">
+                <TabItem Header="{loc:Tr Editor_Properties}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="4,4,8,8">
+                            <TextBlock Style="{StaticResource PageSubtitle}" Margin="0,12,0,0" Text="{loc:Tr Editor_NoSelection}"
+                                       Visibility="{Binding HasSelection, Converter={StaticResource BoolToCollapsed}}" />
+                            <StackPanel Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisible}}">
+                                <ContentControl Content="{Binding SelectedWidget}" ContentTemplate="{StaticResource CommonProps}" Focusable="False" />
+                                <ContentControl Content="{Binding SelectedWidget}" Focusable="False" />
+                                <WrapPanel Margin="0,16,0,0">
+                                    <Button Style="{StaticResource GhostButton}" Margin="0,0,6,6" Command="{Binding DuplicateWidgetCommand}" Content="{loc:Tr Editor_DuplicateWidget}" />
+                                    <Button Style="{StaticResource GhostButton}" Margin="0,0,6,6" Command="{Binding BringToFrontCommand}" Content="{loc:Tr Editor_BringFront}" />
+                                    <Button Style="{StaticResource GhostButton}" Margin="0,0,6,6" Command="{Binding DeleteWidgetCommand}" Content="{loc:Tr Editor_DeleteWidget}"
+                                            BorderBrush="{StaticResource CriticalBrush}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="{loc:Tr Editor_Canvas}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="4,4,8,8" DataContext="{Binding SelectedLayout}">
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_CanvasSize}" />
+                            <UniformGrid Columns="2">
+                                <TextBox Style="{StaticResource NumBox}" Text="{Binding Canvas.Width, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                                <TextBox Text="{Binding Canvas.Height, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                            </UniformGrid>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_GridSize}" />
+                            <Slider Minimum="1" Maximum="32" Value="{Binding Canvas.GridSize}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Anchor}" />
+                            <ComboBox ItemsSource="{Binding DataContext.AnchorOptions, RelativeSource={RelativeSource AncestorType=UserControl}}" DisplayMemberPath="Name"
+                                      SelectedValuePath="Value" SelectedValue="{Binding Canvas.Anchor}" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Offset}" />
+                            <UniformGrid Columns="2">
+                                <TextBox Style="{StaticResource NumBox}" Text="{Binding Canvas.OffsetX, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                                <TextBox Text="{Binding Canvas.OffsetY, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                            </UniformGrid>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Opacity}" />
+                            <Slider Minimum="0.1" Maximum="1" Value="{Binding Canvas.Opacity}" SmallChange="0.05" LargeChange="0.1" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Scale}" />
+                            <Slider Minimum="0.5" Maximum="3" Value="{Binding Canvas.Scale}" TickFrequency="0.05" IsSnapToTickEnabled="True" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_RefreshHz}" />
+                            <TextBox Text="{Binding Canvas.RefreshHz, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+
+                            <CheckBox Margin="0,14,0,0" Content="{loc:Tr Prop_ShowBackground}" IsChecked="{Binding Theme.ShowBackground}" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Background}" />
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Width="30" Height="30" CornerRadius="6" Margin="6,0,0,0" Background="{Binding Theme.Background, Converter={StaticResource HexToBrush}}" />
+                                <TextBox Text="{Binding Theme.Background, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_TextColor}" />
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Width="30" Height="30" CornerRadius="6" Margin="6,0,0,0" Background="{Binding Theme.Text, Converter={StaticResource HexToBrush}}" />
+                                <TextBox Text="{Binding Theme.Text, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_Accent}" />
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Width="30" Height="30" CornerRadius="6" Margin="6,0,0,0" Background="{Binding Theme.Accent, Converter={StaticResource HexToBrush}}" />
+                                <TextBox Text="{Binding Theme.Accent, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_FontFamily}" />
+                            <TextBox Text="{Binding Theme.FontFamily, UpdateSourceTrigger=PropertyChanged, Delay=600}" />
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Prop_CornerRadius}" />
+                            <Slider Minimum="0" Maximum="24" Value="{Binding Theme.CornerRadius}" TickFrequency="1" IsSnapToTickEnabled="True" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</UserControl>

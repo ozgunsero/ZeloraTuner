@@ -1,0 +1,153 @@
+<UserControl x:Class="ZeloraTuner.DesktopHub.Views.BenchmarksView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:ZeloraTuner.DesktopHub.Infrastructure"
+             xmlns:r="clr-namespace:ZeloraTuner.DesktopHub.Rendering">
+    <DockPanel Margin="6">
+        <StackPanel DockPanel.Dock="Top" Margin="6,4,6,8">
+            <TextBlock Style="{StaticResource PageTitle}" Text="{loc:Tr Nav_Benchmarks}" />
+            <TextBlock Style="{StaticResource PageSubtitle}" Text="{loc:Tr BenchA_Hint}" />
+        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Run library -->
+            <Border Style="{StaticResource GlassCard}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <Button Style="{StaticResource PrimaryButton}" Margin="0,0,0,6" Command="{Binding ImportCommand}" Content="{loc:Tr BenchA_Import}" />
+                        <UniformGrid Columns="2">
+                            <Button Style="{StaticResource GhostButton}" Margin="0,0,3,6" Command="{Binding ExportCommand}" Content="{loc:Tr BenchA_Export}" />
+                            <Button Style="{StaticResource GhostButton}" Margin="3,0,0,6" Command="{Binding OpenFolderCommand}" Content="{loc:Tr Bench_OpenFolder}" />
+                        </UniformGrid>
+                        <Button Style="{StaticResource GhostButton}" Command="{Binding DeleteCommand}" Content="{loc:Tr BenchA_Delete}" BorderBrush="{StaticResource CriticalBrush}" />
+                    </StackPanel>
+                    <Grid>
+                        <ListBox ItemsSource="{Binding Runs}" SelectedItem="{Binding Selected}" Background="Transparent" BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource ListRow}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Summary.Game}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Style="{StaticResource MetricLabel}">
+                                            <Run Text="{Binding Summary.StartedUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" />
+                                            <Run Text=" · " />
+                                            <Run Text="{Binding Summary.AverageFps, StringFormat={}{0:0.0} FPS}" />
+                                            <Run Text=" · " />
+                                            <Run Text="{Binding Summary.Profile}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Text="{loc:Tr BenchA_Empty}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="8"
+                                   Visibility="{Binding HasRuns, Converter={StaticResource BoolToCollapsed}}" />
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <!-- Analysis -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisible}}">
+                <StackPanel>
+                    <Border Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{loc:Tr BenchA_CompareWith}" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <ComboBox Width="280" ItemsSource="{Binding BaselineChoices}" SelectedItem="{Binding Baseline}" DisplayMemberPath="Title" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Selected.Title}" />
+                                    <TextBlock Style="{StaticResource MetricLabel}">
+                                        <Run Text="{Binding Selected.Summary.Cpu}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding Selected.Summary.Gpu}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding Summary}" Margin="0,12,0,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource ChipBorder}" Margin="0,0,8,8" Padding="12,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource MetricLabel}" />
+                                                <TextBlock Text="{Binding Value}" FontSize="20" FontWeight="Bold" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding Warning}" Foreground="{StaticResource OrangeBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Visibility="{Binding Warning, Converter={StaticResource NullToCollapsed}}" />
+                            <TextBlock Text="{loc:Tr BenchA_Loading}" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"
+                                       Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisible}}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCard}" Visibility="{Binding HasComparison, Converter={StaticResource BoolToVisible}}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr BenchA_Comparison}" />
+                            <Grid Margin="0,8,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{loc:Tr BenchA_Metric}" Style="{StaticResource MetricLabel}" />
+                                <TextBlock Grid.Column="1" Text="{loc:Tr BenchA_ThisRun}" Style="{StaticResource MetricLabel}" />
+                                <TextBlock Grid.Column="2" Text="{loc:Tr BenchA_Baseline}" Style="{StaticResource MetricLabel}" />
+                                <TextBlock Grid.Column="3" Text="{loc:Tr BenchA_Change}" Style="{StaticResource MetricLabel}" />
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Comparison}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,3">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Metric}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Run}" FontWeight="SemiBold" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Baseline}" Foreground="{StaticResource MutedBrush}" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Delta}" Foreground="{Binding DeltaBrush}" FontWeight="Bold" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr BenchA_FrameTimeChart}" />
+                            <r:SeriesChart Height="220" Margin="0,8,0,0" Model="{Binding FrameTimeChart}" />
+                        </StackPanel>
+                    </Border>
+                    <UniformGrid Columns="2">
+                        <Border Style="{StaticResource GlassCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr BenchA_PercentileChart}" />
+                                <r:SeriesChart Height="200" Margin="0,8,0,0" Model="{Binding PercentileChart}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource GlassCard}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr BenchA_HistogramChart}" />
+                                <r:SeriesChart Height="200" Margin="0,8,0,0" Model="{Binding HistogramChart}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    <Border Style="{StaticResource GlassCard}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr BenchA_SensorChart}" />
+                            <r:SeriesChart Height="180" Margin="0,8,0,0" Model="{Binding SensorChart}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

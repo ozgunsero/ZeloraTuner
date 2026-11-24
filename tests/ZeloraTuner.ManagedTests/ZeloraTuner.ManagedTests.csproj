@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\build\ZeloraTuner.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ZeloraTuner.ManagedTests</RootNamespace>
+    <AssemblyName>ZeloraTuner.ManagedTests</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Managed\ZeloraTuner.Telemetry.Client\ZeloraTuner.Telemetry.Client.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraTuner.Core\ZeloraTuner.Core.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraTuner.Companion\ZeloraTuner.Companion.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraTuner.Localization\ZeloraTuner.Localization.csproj" />
+  </ItemGroup>
+</Project>

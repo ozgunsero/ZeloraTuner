@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="referrer" content="no-referrer">
+  <title>Zelora Tuner</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><div><b>ZELORA TUNER</b><small id="subtitle"></small></div></div>
+    <div class="status"><span id="dot" class="dot off"></span><span id="conn"></span></div>
+  </header>
+
+  <section id="login" class="card login hidden">
+    <h2 id="loginTitle"></h2>
+    <p id="loginHint" class="muted"></p>
+    <form id="loginForm"><input id="tokenInput" autocomplete="off" spellcheck="false"><button id="loginButton" type="submit"></button></form>
+    <p id="loginError" class="error hidden"></p>
+  </section>
+
+  <main id="app" class="hidden">
+    <nav class="tabs">
+      <button data-tab="live" class="active" id="tabLive"></button>
+      <button data-tab="runs" id="tabRuns"></button>
+    </nav>
+
+    <section id="live" class="tab">
+      <div class="card game">
+        <div><small class="muted" id="lblTarget"></small><div id="target" class="big"></div></div>
+        <div class="chips"><span id="profile" class="chip"></span><span id="api" class="chip"></span><span id="rec" class="chip rec hidden"></span></div>
+      </div>
+      <div id="tiles" class="tiles"></div>
+      <div class="card"><h3 id="lblFrameTime"></h3><canvas id="ftChart" height="160"></canvas></div>
+      <div class="card"><h3 id="lblBottleneck"></h3><div id="bottleneck" class="big"></div><div id="inGame" class="muted"></div></div>
+      <div id="controls" class="card hidden">
+        <h3 id="lblControls"></h3>
+        <div class="buttons">
+          <button data-action="ToggleOverlay" id="btnOverlay"></button>
+          <button data-action="ToggleBenchmark" id="btnBenchmark" class="primary"></button>
+          <button data-action="PreviousProfile" id="btnPrev"></button>
+          <button data-action="NextProfile" id="btnNext"></button>
+          <button data-action="MuteAlerts" id="btnMute"></button>
+        </div>
+      </div>
+      <div id="groups"></div>
+    </section>
+
+    <section id="runs" class="tab hidden">
+      <div class="card"><h3 id="lblRuns"></h3><ul id="runList" class="runs"></ul><p id="noRuns" class="muted hidden"></p></div>
+      <div id="runDetail" class="hidden">
+        <div class="card"><h3 id="runTitle"></h3><small id="runHw" class="muted"></small><div id="runSummary" class="tiles small"></div></div>
+        <div class="card"><h3 id="lblRunFt"></h3><canvas id="runFt" height="170"></canvas></div>
+        <div class="card"><h3 id="lblRunPct"></h3><canvas id="runPct" height="170"></canvas></div>
+        <div class="card"><h3 id="lblRunFps"></h3><canvas id="runFps" height="150"></canvas></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

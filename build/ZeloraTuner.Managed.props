@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Zelora Tuner - shared settings for every managed (.NET 10, x64) project.
+    Imported explicitly by each .csproj (a root Directory.Build.props would leak into the C++ projects).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <OutputPath>$(MSBuildThisFileDirectory)..\bin\x64\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>tr;de</SatelliteResourceLanguages>
+    <Product>Zelora Tuner</Product>
+    <Company>Zelora</Company>
+    <Version>0.5.0</Version>
+    <NeutralLanguage>en</NeutralLanguage>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

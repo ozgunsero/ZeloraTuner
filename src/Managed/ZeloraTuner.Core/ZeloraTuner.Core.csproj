@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraTuner.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ZeloraTuner.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraTuner.Telemetry.Client\ZeloraTuner.Telemetry.Client.csproj" />
+  </ItemGroup>
+</Project>

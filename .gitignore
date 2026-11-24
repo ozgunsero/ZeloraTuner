@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.aps
+*.ipch
+*.VC.db
+*.VC.opendb
+release/
+__pycache__/
+*.pyc

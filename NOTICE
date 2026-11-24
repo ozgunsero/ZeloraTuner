@@ -1,0 +1,13 @@
+Zelora Tuner
+Copyright 2026 Zelora
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by third parties:
+  - Dear ImGui 1.91.9, Copyright (c) 2014-2025 Omar Cornut (MIT License)
+  - stb_rect_pack, stb_textedit, stb_truetype (as modified by Dear ImGui),
+    Copyright (c) 2017 Sean Barrett (MIT License or Public Domain)
+  - Vulkan-Headers 1.4.309, Copyright 2015-2023 The Khronos Group Inc.
+    (Apache License 2.0)
+
+See THIRD_PARTY_NOTICES.md and the licenses/ folder for the full license texts.
