@@ -1146,6 +1146,78 @@
   <data name="About_LicenseMissing" xml:space="preserve">
     <value>License text not found.</value>
   </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Upd_AutoCheck" xml:space="preserve">
+    <value>Check for a new version at start-up and every 6 hours</value>
+  </data>
+  <data name="Upd_Hint" xml:space="preserve">
+    <value>Installing always asks first. The single-file exe is replaced where it is, so the file on your desktop and its shortcuts keep working.</value>
+  </data>
+  <data name="Upd_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Upd_Notes" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Upd_Idle" xml:space="preserve">
+    <value>Installed version: v{0}.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Checking for a new version…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Zelora Tuner is up to date (v{0}).</value>
+  </data>
+  <data name="Upd_Available" xml:space="preserve">
+    <value>A new version is available: v{0} (installed: v{1}).</value>
+  </data>
+  <data name="Upd_FolderMode" xml:space="preserve">
+    <value>This copy runs from the folder package; Update opens the download page.</value>
+  </data>
+  <data name="Upd_Banner" xml:space="preserve">
+    <value>Zelora Tuner v{0} is out. Update now?</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>Downloading… {0}%</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Installing; the app will restart…</value>
+  </data>
+  <data name="Upd_Updated" xml:space="preserve">
+    <value>Zelora Tuner was updated to v{0}.</value>
+  </data>
+  <data name="Upd_Failed" xml:space="preserve">
+    <value>The update failed: {0}</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="Upd_NotWritable" xml:space="preserve">
+    <value>The app's folder is not writable ({0}). Move the exe to a writable folder such as the desktop.</value>
+  </data>
+  <data name="Upd_ErrChecksum" xml:space="preserve">
+    <value>the download's SHA-256 did not match; nothing was installed</value>
+  </data>
+  <data name="Upd_ErrNoChecksums" xml:space="preserve">
+    <value>the release has no SHA256SUMS.txt; not installed for safety</value>
+  </data>
+  <data name="Upd_ErrNoAsset" xml:space="preserve">
+    <value>the release has no single-file exe</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>the download was incomplete</value>
+  </data>
+  <data name="Upd_ErrNetwork" xml:space="preserve">
+    <value>GitHub could not be reached</value>
+  </data>
   <data name="Metric_FpsInstant" xml:space="preserve">
     <value>FPS (instant)</value>
   </data>

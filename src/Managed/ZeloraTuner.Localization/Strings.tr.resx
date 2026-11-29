@@ -1146,6 +1146,78 @@
   <data name="About_LicenseMissing" xml:space="preserve">
     <value>Lisans metni bulunamadı.</value>
   </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="Upd_AutoCheck" xml:space="preserve">
+    <value>Açılışta ve 6 saatte bir yeni sürümü denetle</value>
+  </data>
+  <data name="Upd_Hint" xml:space="preserve">
+    <value>Kurulum her zaman onayınızla yapılır. Tek dosya exe kendi yerinde değiştirilir; masaüstündeki dosya ve kısayollar çalışmaya devam eder.</value>
+  </data>
+  <data name="Upd_CheckNow" xml:space="preserve">
+    <value>Şimdi denetle</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Upd_Notes" xml:space="preserve">
+    <value>Sürüm notları</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="Upd_Idle" xml:space="preserve">
+    <value>Yüklü sürüm: v{0}.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Yeni sürüm denetleniyor…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Zelora Tuner güncel (v{0}).</value>
+  </data>
+  <data name="Upd_Available" xml:space="preserve">
+    <value>Yeni sürüm hazır: v{0} (yüklü: v{1}).</value>
+  </data>
+  <data name="Upd_FolderMode" xml:space="preserve">
+    <value>Bu kurulum klasör paketinden çalışıyor; Güncelle indirme sayfasını açar.</value>
+  </data>
+  <data name="Upd_Banner" xml:space="preserve">
+    <value>Zelora Tuner v{0} yayımlandı. Şimdi güncellemek ister misiniz?</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>İndiriliyor… %{0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Kuruluyor; uygulama yeniden başlatılacak…</value>
+  </data>
+  <data name="Upd_Updated" xml:space="preserve">
+    <value>Zelora Tuner v{0} sürümüne güncellendi.</value>
+  </data>
+  <data name="Upd_Failed" xml:space="preserve">
+    <value>Güncelleme yapılamadı: {0}</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>Yeni sürüm denetlenemedi: {0}</value>
+  </data>
+  <data name="Upd_NotWritable" xml:space="preserve">
+    <value>Uygulamanın klasörüne yazılamıyor ({0}). Exe'yi masaüstü gibi yazılabilir bir klasöre taşıyın.</value>
+  </data>
+  <data name="Upd_ErrChecksum" xml:space="preserve">
+    <value>indirilen dosyanın SHA-256 değeri eşleşmedi; dosya kurulmadı</value>
+  </data>
+  <data name="Upd_ErrNoChecksums" xml:space="preserve">
+    <value>sürümde SHA256SUMS.txt yok; güvenlik için kurulmadı</value>
+  </data>
+  <data name="Upd_ErrNoAsset" xml:space="preserve">
+    <value>sürümde tek dosya exe bulunamadı</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>indirme yarım kaldı</value>
+  </data>
+  <data name="Upd_ErrNetwork" xml:space="preserve">
+    <value>GitHub'a ulaşılamadı</value>
+  </data>
   <data name="Metric_FpsInstant" xml:space="preserve">
     <value>FPS (anlık)</value>
   </data>

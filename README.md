@@ -36,6 +36,13 @@ overlay olarak gösterir, benchmark kaydeder ve analiz eder.
 
 Kare analizi (ETW) için motor yönetici izniyle başlatılır.
 
+### Güncellemeler
+
+Uygulama açılışta ve 6 saatte bir GitHub'daki son sürümü denetler (Ayarlar → Güncellemeler'den kapatılabilir).
+Yeni sürüm varsa üstte bir bildirim çıkar; **Güncelle**'ye basınca tek dosya exe indirilir, `SHA256SUMS.txt` ile
+doğrulanır, bulunduğu yerde (ör. masaüstünde) aynı adla değiştirilir ve uygulama yeniden açılır. Klasör paketinde
+**Güncelle** indirme sayfasını açar.
+
 Gereksinimler: Windows 10 22H2 veya Windows 11, x64.
 
 ## Kaynaktan derleme

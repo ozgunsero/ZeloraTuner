@@ -545,3 +545,32 @@ Hub: Ayarlar → *Web eşlikçisi* kartı (aç/kapat, yerel ağ, kontrol izni, p
   katmanı yolları bu klasörden çözülür; klasör paketi (zip) yan yana dosyalarla aynen çalışmaya devam eder.
   Yayın, çalışma zamanı paketlerini varsayılan olarak yalnızca yerel NuGet önbelleğinden geri yükler (`-OnlineRestore`
   ile nuget.org'a izin verilir).
+
+## 34. GitHub üzerinden güncelleme
+
+- **Kaynak:** `https://api.github.com/repos/ozgunsero/ZeloraTuner/releases/latest` (kimlik doğrulamasız, genel
+  depo). Taslak ve ön sürümler sunulmaz. `User-Agent: ZeloraTuner-Updater/<sürüm>` dışında hiçbir kullanıcı
+  bilgisi gönderilmez. Testler için `ZELORA_UPDATE_API` ortam değişkeni API kökünü değiştirir.
+- **Core** (`ZeloraTuner.Core/Updates`):
+  - `UpdateFeed`: sürüm ayrıştırma (`v1.2.3`, `+hash` yok sayılır, `-beta` reddedilir), sürüm JSON'u →
+    `ReleaseInfo`. Etiketle aynı sürümdeki `ZeloraTuner-<sürüm>-win-x64.exe` varlığı ve `SHA256SUMS.txt` seçilir.
+  - `UpdateInstaller.DownloadAsync`: `%LOCALAPPDATA%\ZeloraTuner\updates` altına `.part` olarak indirir; boyut
+    ve SHA-256 tutmazsa ya da sağlama listesi yoksa kurmaz. Yalnızca HTTPS kabul edilir (test için loopback HTTP).
+  - `UpdateInstaller.Install`: çalışan exe yeniden adlandırılabilir ama üzerine yazılamaz. Bu yüzden mevcut dosya
+    `<ad>.exe.old` yapılır ve yeni dosya özgün yola kopyalanır; hata olursa eski dosya geri konur.
+- **Hub** (`UpdateService`):
+  - `AutoCheckUpdates` açıksa ilk denetim 5 sn sonra, sonra 6 saatte bir yapılır.
+  - Yeni sürüm bulunursa ana pencerede bildirim şeridi çıkar (Güncelle / Sürüm notları / Daha sonra); Ayarlar'da
+    bir "Güncellemeler" kartı vardır. Kurulum her zaman kullanıcı onayıyla başlar.
+  - Onaydan sonra indirme, doğrulama ve değiştirme yapılır. Yeni exe aynı argümanlarla ve
+    `--after-update <eski pid>` ile başlatılır. Yeni süreç, eski süreç kapanana kadar (en çok 20 sn) bekler, sonra
+    tek örnek kilidini alır, `.old` yedeğini ve indirmeleri siler ve "güncellendi" bildirimini gösterir.
+  - Klasör paketi (zip) dosya dosya değiştirilemez; orada Güncelle sürüm sayfasını açar. Exe yazılamayan bir
+    klasördeyse (ör. Program Files) kullanıcıya exe'yi taşıması söylenir.
+- **Doğrulama:** ManagedTests yerel bir sahte sürüm sunucusuyla 19 kontrol çalıştırır:
+  - ayrıştırma ve indirme;
+  - kurcalanmış dosyanın, eksik sağlama listesinin ve düz HTTP'nin reddi;
+  - çalışan (paylaşımlı açık) dosyanın değiştirilmesi ve temizlik.
+
+  Uçtan uca deneme de yapıldı: masaüstündeki exe, bildirim şeridinden UI Automation ile güncellendi, aynı yolda
+  yeni sürümle değişti ve kendiliğinden yeniden açıldı.

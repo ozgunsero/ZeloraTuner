@@ -94,6 +94,22 @@
                     </Border>
                     <Border Style="{StaticResource GlassCard}" VerticalAlignment="Top">
                         <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr Upd_Title}" />
+                            <CheckBox Margin="0,8,0,0" Content="{loc:Tr Upd_AutoCheck}" IsChecked="{Binding Settings.AutoCheckUpdates}" />
+                            <TextBlock Text="{Binding Updates.StatusText}" TextWrapping="Wrap" Margin="0,10,0,0" Foreground="{StaticResource MutedBrush}" />
+                            <ProgressBar Height="4" Margin="0,8,0,0" Maximum="1" Value="{Binding Updates.Progress, Mode=OneWay}"
+                                         Visibility="{Binding Updates.IsBusy, Converter={StaticResource BoolToVisible}}" />
+                            <TextBlock Text="{loc:Tr Upd_Hint}" TextWrapping="Wrap" Style="{StaticResource MetricLabel}" Margin="0,8,0,0" />
+                            <WrapPanel Margin="0,12,0,0">
+                                <Button Style="{StaticResource GhostButton}" Margin="0,0,8,6" Command="{Binding CheckUpdatesCommand}" Content="{loc:Tr Upd_CheckNow}" />
+                                <Button Style="{StaticResource PrimaryButton}" Margin="0,0,8,6" Command="{Binding InstallUpdateCommand}" Content="{loc:Tr Upd_Install}"
+                                        Visibility="{Binding Updates.IsAvailable, Converter={StaticResource BoolToVisible}}" />
+                                <Button Style="{StaticResource GhostButton}" Margin="0,0,8,6" Command="{Binding ReleaseNotesCommand}" Content="{loc:Tr Upd_Notes}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource GlassCard}" VerticalAlignment="Top">
+                        <StackPanel>
                             <TextBlock Style="{StaticResource CardTitle}" Text="{loc:Tr Bench_Title}" />
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{loc:Tr Bench_Duration}" />
                             <Slider Minimum="0" Maximum="600" TickFrequency="10" IsSnapToTickEnabled="True" SmallChange="10" LargeChange="60"

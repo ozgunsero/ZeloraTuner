@@ -320,6 +320,9 @@ public sealed class SettingsViewModel : ObservableObject
         InGameModeOptions = Options.ForEnum<InGameOverlayMode>("InGameMode_");
         ToggleBenchmarkCommand = new RelayCommand(services.ToggleBenchmark);
         RegenerateTokenCommand = new RelayCommand(services.Companion.RegenerateToken);
+        CheckUpdatesCommand = new RelayCommand(() => _ = services.Updates.CheckAsync(manual: true), () => !services.Updates.IsBusy);
+        InstallUpdateCommand = new RelayCommand(() => _ = services.Updates.InstallAsync(), () => services.Updates.IsAvailable && !services.Updates.IsBusy);
+        ReleaseNotesCommand = new RelayCommand(services.Updates.OpenReleasePage);
         CopyUrlCommand = new RelayCommand(parameter =>
         {
             if (parameter is string { Length: > 0 } url)
@@ -387,6 +390,10 @@ public sealed class SettingsViewModel : ObservableObject
     public ICommand RegenerateTokenCommand { get; }
     public ICommand CopyUrlCommand { get; }
     public CompanionService Companion => _services.Companion;
+    public UpdateService Updates => _services.Updates;
+    public ICommand CheckUpdatesCommand { get; }
+    public ICommand InstallUpdateCommand { get; }
+    public ICommand ReleaseNotesCommand { get; }
     public ICommand OpenBenchmarksCommand { get; }
     public bool IsRecording => _services.Benchmark.IsRecording;
     public string BenchmarkButtonText => Loc.Get(IsRecording ? "Bench_Stop" : "Bench_Start");

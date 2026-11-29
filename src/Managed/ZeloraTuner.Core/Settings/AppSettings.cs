@@ -53,6 +53,8 @@ public sealed class AppSettings : ObservableObject
     /// <summary>Access token (generated on first start; regenerate to revoke every client).</summary>
     public string CompanionToken { get; set => SetProperty(ref field, value); } = string.Empty;
     public List<HotkeyBinding> Hotkeys { get; set; } = HotkeyBinding.CreateDefaults();
+    /// <summary>Look for a newer release on GitHub at start-up and every few hours (installing always asks first).</summary>
+    public bool AutoCheckUpdates { get; set => SetProperty(ref field, value); } = true;
 }
 
 /// <summary>

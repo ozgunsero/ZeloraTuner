@@ -35,6 +35,7 @@ public sealed class AppServices : IDisposable
         Overlay = new OverlayHost(Workspace.Paths);
         InGame = new InGameOverlayService(Workspace, Live, Toasts);
         Companion = new CompanionService(this);
+        Updates = new UpdateService(Workspace.Settings, Toasts);
         _benchmarkTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         _benchmarkTimer.Tick += (_, _) => CheckBenchmarkDuration();
         Workspace.Localization = BuildRuntimeLocalization;
@@ -61,6 +62,7 @@ public sealed class AppServices : IDisposable
     public OverlayHost Overlay { get; }
     public InGameOverlayService InGame { get; }
     public CompanionService Companion { get; }
+    public UpdateService Updates { get; }
     public BenchmarkRecorder Benchmark { get; } = new();
     public BenchmarkResult? LastBenchmark { get; private set; }
 
@@ -85,6 +87,7 @@ public sealed class AppServices : IDisposable
         }
         InGame.Start();
         Companion.Start();
+        Updates.Start();
         if (Workspace.LoadErrors.Count > 0)
         {
             Toasts.Show(Loc.Get("Msg_LoadErrors") + " " + string.Join(", ", Workspace.LoadErrors), AlertSeverity.Warning);
@@ -346,6 +349,7 @@ public sealed class AppServices : IDisposable
             StopBenchmark();
         }
         Companion.Dispose();
+        Updates.Dispose();
         InGame.Dispose();
         Overlay.Dispose();
         Saver.Flush();

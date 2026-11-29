@@ -60,6 +60,9 @@ public sealed class MainViewModel : ObservableObject
         ];
         StartEngineCommand = new RelayCommand(() => _services.StartEngine());
         ToggleOverlayCommand = new RelayCommand(_services.ToggleOverlay);
+        InstallUpdateCommand = new RelayCommand(() => _ = _services.Updates.InstallAsync(), () => !_services.Updates.IsBusy);
+        DismissUpdateCommand = new RelayCommand(_services.Updates.Dismiss);
+        ReleaseNotesCommand = new RelayCommand(_services.Updates.OpenReleasePage);
         services.Live.PropertyChanged += OnLiveChanged;
         services.Settings.PropertyChanged += OnSettingsChanged;
         services.Profiles.PropertyChanged += (_, e) =>
@@ -117,6 +120,14 @@ public sealed class MainViewModel : ObservableObject
     public ICommand StartEngineCommand { get; }
 
     public ICommand ToggleOverlayCommand { get; }
+
+    public ICommand InstallUpdateCommand { get; }
+
+    public ICommand DismissUpdateCommand { get; }
+
+    public ICommand ReleaseNotesCommand { get; }
+
+    public UpdateService Updates => _services.Updates;
 
     public ObservableCollection<Toast> Toasts => _services.Toasts.Items;
 

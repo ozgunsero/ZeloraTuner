@@ -19,7 +19,7 @@
     <SatelliteResourceLanguages>tr;de</SatelliteResourceLanguages>
     <Product>Zelora Tuner</Product>
     <Company>Zelora</Company>
-    <Version>0.5.1</Version>
+    <Version>0.6.0</Version>
     <NeutralLanguage>en</NeutralLanguage>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>

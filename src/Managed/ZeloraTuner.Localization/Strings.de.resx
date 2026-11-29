@@ -1146,6 +1146,78 @@
   <data name="About_LicenseMissing" xml:space="preserve">
     <value>Lizenztext nicht gefunden.</value>
   </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Upd_AutoCheck" xml:space="preserve">
+    <value>Beim Start und alle 6 Stunden nach einer neuen Version suchen</value>
+  </data>
+  <data name="Upd_Hint" xml:space="preserve">
+    <value>Die Installation fragt immer zuerst. Die Einzeldatei-EXE wird an Ort und Stelle ersetzt; die Datei auf dem Desktop und Verknüpfungen funktionieren weiter.</value>
+  </data>
+  <data name="Upd_CheckNow" xml:space="preserve">
+    <value>Jetzt prüfen</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Upd_Notes" xml:space="preserve">
+    <value>Versionshinweise</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Später</value>
+  </data>
+  <data name="Upd_Idle" xml:space="preserve">
+    <value>Installierte Version: v{0}.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Suche nach neuer Version…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Zelora Tuner ist aktuell (v{0}).</value>
+  </data>
+  <data name="Upd_Available" xml:space="preserve">
+    <value>Neue Version verfügbar: v{0} (installiert: v{1}).</value>
+  </data>
+  <data name="Upd_FolderMode" xml:space="preserve">
+    <value>Diese Kopie läuft aus dem Ordnerpaket; Aktualisieren öffnet die Download-Seite.</value>
+  </data>
+  <data name="Upd_Banner" xml:space="preserve">
+    <value>Zelora Tuner v{0} ist erschienen. Jetzt aktualisieren?</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>Wird heruntergeladen… {0} %</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Wird installiert; die App startet neu…</value>
+  </data>
+  <data name="Upd_Updated" xml:space="preserve">
+    <value>Zelora Tuner wurde auf v{0} aktualisiert.</value>
+  </data>
+  <data name="Upd_Failed" xml:space="preserve">
+    <value>Aktualisierung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>Update-Prüfung fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Upd_NotWritable" xml:space="preserve">
+    <value>Der Ordner der App ist nicht beschreibbar ({0}). Verschieben Sie die EXE in einen beschreibbaren Ordner, z. B. den Desktop.</value>
+  </data>
+  <data name="Upd_ErrChecksum" xml:space="preserve">
+    <value>SHA-256 des Downloads stimmt nicht; nichts wurde installiert</value>
+  </data>
+  <data name="Upd_ErrNoChecksums" xml:space="preserve">
+    <value>die Version hat keine SHA256SUMS.txt; aus Sicherheitsgründen nicht installiert</value>
+  </data>
+  <data name="Upd_ErrNoAsset" xml:space="preserve">
+    <value>die Version enthält keine Einzeldatei-EXE</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>der Download war unvollständig</value>
+  </data>
+  <data name="Upd_ErrNetwork" xml:space="preserve">
+    <value>GitHub ist nicht erreichbar</value>
+  </data>
   <data name="Metric_FpsInstant" xml:space="preserve">
     <value>FPS (aktuell)</value>
   </data>

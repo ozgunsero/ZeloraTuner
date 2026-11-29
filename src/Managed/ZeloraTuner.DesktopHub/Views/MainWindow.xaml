@@ -97,7 +97,27 @@
             </DockPanel>
 
             <!-- ============ Page content ============ -->
-            <ContentControl Grid.Row="1" Grid.Column="1" Margin="4,4,12,12" Content="{Binding CurrentPage}" Focusable="False" />
+            <DockPanel Grid.Row="1" Grid.Column="1" Margin="4,4,12,12">
+                <Border DockPanel.Dock="Top" Margin="6,0,6,6" Padding="14,10" CornerRadius="12" BorderThickness="1"
+                        Background="{StaticResource GlassStrongBrush}" BorderBrush="{StaticResource OrangeBrush}"
+                        Visibility="{Binding Updates.BannerVisible, Converter={StaticResource BoolToVisible}}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource GhostButton}" Padding="12,4" Margin="8,0,0,0" FontSize="12"
+                                    Command="{Binding ReleaseNotesCommand}" Content="{loc:Tr Upd_Notes}" />
+                            <Button Style="{StaticResource GhostButton}" Padding="12,4" Margin="8,0,0,0" FontSize="12"
+                                    Command="{Binding DismissUpdateCommand}" Content="{loc:Tr Upd_Later}" />
+                            <Button Style="{StaticResource PrimaryButton}" Padding="14,4" Margin="8,0,0,0" FontSize="12"
+                                    Command="{Binding InstallUpdateCommand}" Content="{loc:Tr Upd_Install}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" Foreground="{StaticResource OrangeBrush}" Margin="0,0,10,0" />
+                            <TextBlock Text="{Binding Updates.BannerText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <ContentControl Content="{Binding CurrentPage}" Focusable="False" />
+            </DockPanel>
 
             <!-- ============ Toasts ============ -->
             <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Toasts}" HorizontalAlignment="Right" VerticalAlignment="Top"

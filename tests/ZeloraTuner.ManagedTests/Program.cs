@@ -1,7 +1,7 @@
 // =====================================================================================
 //  ZeloraTuner.ManagedTests - self-contained test runner for the managed layer (Phase 2), the
 //  hub <-> native overlay contracts (Phase 3), the in-game render hook (Phase 4) and the
-//  benchmark analyzer + web companion (Phase 5). Includes cross-language tests against the
+//  benchmark analyzer + web companion (Phase 5) and the GitHub updater. Includes cross-language tests against the
 //  real native TelemetryHost and ZeloraTuner.Overlay processes.
 //  Exit code = number of failed checks.
 // =====================================================================================
@@ -26,6 +26,7 @@ using ZeloraTuner.Core.Metrics;
 using ZeloraTuner.Core.Persistence;
 using ZeloraTuner.Core.Profiles;
 using ZeloraTuner.Core.Settings;
+using ZeloraTuner.Core.Updates;
 using ZeloraTuner.Localization;
 using ZeloraTuner.Telemetry;
 using ZeloraTuner.Telemetry.Interop;
@@ -1073,6 +1074,177 @@ Run("Companion: WebSocket handshake, live push, benchmark API", () =>
     }
 });
 
+// ---------------------------------------------------------------- GitHub updater
+Run("Updates: version parsing, release JSON, checksum list", () =>
+{
+    Check(UpdateFeed.TryParseVersion("v1.2.3", out Version v1) && v1 == new Version(1, 2, 3), "v1.2.3");
+    Check(UpdateFeed.TryParseVersion("0.6.0+cc46e88", out Version v2) && v2 == new Version(0, 6, 0), "build metadata ignored");
+    Check(UpdateFeed.TryParseVersion("1.4", out Version v3) && v3 == new Version(1, 4, 0), "missing patch = 0");
+    Check(!UpdateFeed.TryParseVersion("v1.0.0-beta", out _) && !UpdateFeed.TryParseVersion("", out _), "pre-release / empty rejected");
+    Check(new Version(0, 10, 0) > new Version(0, 9, 9), "numeric (not text) comparison");
+
+    string Release(string tag, bool draft = false, bool pre = false, string exe = "ZeloraTuner-1.2.3-win-x64.exe") =>
+        $$"""
+        {"tag_name":"{{tag}}","draft":{{(draft ? "true" : "false")}},"prerelease":{{(pre ? "true" : "false")}},"html_url":"https://example.test/r","body":"notes",
+         "assets":[{"name":"{{exe}}","size":42,"browser_download_url":"https://example.test/{{exe}}"},
+                   {"name":"ZeloraTuner-1.2.3-win-x64.zip","size":7,"browser_download_url":"https://example.test/z.zip"},
+                   {"name":"SHA256SUMS.txt","size":1,"browser_download_url":"https://example.test/SHA256SUMS.txt"}]}
+        """;
+    ReleaseInfo? info = UpdateFeed.Parse(Release("v1.2.3"));
+    Check(info is { Version.Major: 1, Version.Minor: 2, Version.Build: 3, ExeSize: 42, ExeName: "ZeloraTuner-1.2.3-win-x64.exe", ChecksumsUrl: "https://example.test/SHA256SUMS.txt" },
+          "exe asset, size and checksum list picked");
+    Check(UpdateFeed.Parse(Release("v1.2.3", draft: true)) is null && UpdateFeed.Parse(Release("v1.2.3", pre: true)) is null, "drafts and pre-releases ignored");
+    bool noAsset = false;
+    try
+    {
+        UpdateFeed.Parse(Release("v1.2.4"));   // exe of another version only
+    }
+    catch (UpdateException ex) when (ex.Error == UpdateError.NoExecutableAsset)
+    {
+        noAsset = true;
+    }
+    Check(noAsset, "an exe whose version differs from the tag is not offered");
+
+    string hash = new('a', 64);
+    string sums = $"{new string('b', 64)}  other.zip\r\n{hash} *ZeloraTuner-1.2.3-win-x64.exe\n";
+    Check(UpdateFeed.FindChecksum(sums, "zeloratuner-1.2.3-win-x64.EXE") == hash, "checksum found (case-insensitive, binary marker)");
+    Check(UpdateFeed.FindChecksum(sums, "missing.exe") is null && UpdateFeed.FindChecksum("xyz  a.exe", "a.exe") is null, "missing / malformed lines");
+});
+
+Run("Updates: check, download, verify and swap against a local release server", () =>
+{
+    string folder = Path.Combine(Path.GetTempPath(), "zt-update-" + Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(folder);
+    byte[] payload = new byte[300_000];
+    Random.Shared.NextBytes(payload);
+    string goodHash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(payload));
+    string sums = $"{goodHash}  ZeloraTuner-9.9.9-win-x64.exe\n";
+    bool releaseMissing = false;
+    var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+    listener.Start();
+    int port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+    string root = $"http://127.0.0.1:{port}";
+    var cts = new CancellationTokenSource();
+    Task serverTask = Task.Run(async () =>
+    {
+        while (!cts.IsCancellationRequested)
+        {
+            System.Net.Sockets.TcpClient client;
+            try
+            {
+                client = await listener.AcceptTcpClientAsync(cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            using (client)
+            {
+                var stream = client.GetStream();
+                var reader = new StreamReader(stream, System.Text.Encoding.ASCII, false, 1024, leaveOpen: true);
+                string path = (await reader.ReadLineAsync() ?? string.Empty).Split(' ').ElementAtOrDefault(1) ?? "/";
+                while (!string.IsNullOrEmpty(await reader.ReadLineAsync()))
+                {
+                }
+                (int status, byte[] body) = path switch
+                {
+                    "/repos/ozgunsero/ZeloraTuner/releases/latest" when releaseMissing => (404, "{}"u8.ToArray()),
+                    "/repos/ozgunsero/ZeloraTuner/releases/latest" => (200, System.Text.Encoding.UTF8.GetBytes(
+                        $$"""
+                        {"tag_name":"v9.9.9","draft":false,"prerelease":false,"html_url":"{{root}}/page","body":"",
+                         "assets":[{"name":"ZeloraTuner-9.9.9-win-x64.exe","size":{{payload.Length}},"browser_download_url":"{{root}}/dl/app.exe"},
+                                   {"name":"SHA256SUMS.txt","size":10,"browser_download_url":"{{root}}/dl/sums"}]}
+                        """)),
+                    "/dl/app.exe" => (200, payload),
+                    "/dl/sums" => (200, System.Text.Encoding.ASCII.GetBytes(sums)),
+                    _ => (404, Array.Empty<byte>()),
+                };
+                byte[] head = System.Text.Encoding.ASCII.GetBytes(
+                    $"HTTP/1.1 {status} X\r\nContent-Length: {body.Length}\r\nConnection: close\r\n\r\n");
+                await stream.WriteAsync(head);
+                await stream.WriteAsync(body);
+            }
+        }
+    });
+    using var http = new HttpClient();
+    http.DefaultRequestHeaders.UserAgent.ParseAdd("ZeloraTuner-Updater/test");
+    try
+    {
+        ReleaseInfo? latest = UpdateFeed.GetLatestAsync(http, CancellationToken.None, root).Result;
+        Check(latest is { Version.Major: 9 } && latest.ExeSize == payload.Length, "latest release read from the API");
+
+        double lastProgress = 0;
+        string downloads = Path.Combine(folder, "updates");
+        string file = UpdateInstaller.DownloadAsync(http, latest!, downloads, new SyncProgress(p => lastProgress = p), CancellationToken.None).Result;
+        Check(File.ReadAllBytes(file).AsSpan().SequenceEqual(payload) && lastProgress == 1.0, "download verified and complete");
+        Check(!Directory.EnumerateFiles(downloads, "*.part").Any(), "no partial file left");
+
+        sums = $"{new string('0', 64)}  ZeloraTuner-9.9.9-win-x64.exe\n";
+        UpdateError? tampered = null;
+        try
+        {
+            UpdateInstaller.DownloadAsync(http, latest!, downloads, null, CancellationToken.None).GetAwaiter().GetResult();
+        }
+        catch (UpdateException ex)
+        {
+            tampered = ex.Error;
+        }
+        Check(tampered == UpdateError.ChecksumMismatch, "tampered download rejected");
+
+        UpdateError? noSums = null, insecure = null;
+        try
+        {
+            UpdateInstaller.DownloadAsync(http, latest! with { ChecksumsUrl = null }, downloads, null, CancellationToken.None).GetAwaiter().GetResult();
+        }
+        catch (UpdateException ex)
+        {
+            noSums = ex.Error;
+        }
+        try
+        {
+            UpdateInstaller.DownloadAsync(http, latest! with { ExeUrl = "http://example.test/app.exe" }, downloads, null, CancellationToken.None).GetAwaiter().GetResult();
+        }
+        catch (UpdateException ex)
+        {
+            insecure = ex.Error;
+        }
+        Check(noSums == UpdateError.ChecksumsMissing && insecure == UpdateError.InsecureUrl, "missing checksum list and plain-http URL refused");
+
+        releaseMissing = true;
+        Check(UpdateFeed.GetLatestAsync(http, CancellationToken.None, root).Result is null, "no release yet = no update");
+
+        // Swap while the "running" exe is open the way Windows holds an executing image (share read + delete).
+        string current = Path.Combine(folder, "ZeloraTuner.exe");
+        File.WriteAllText(current, "old version");
+        using (var running = new FileStream(current, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+        {
+            UpdateInstaller.Install(current, file);
+        }
+        Check(File.ReadAllBytes(current).AsSpan().SequenceEqual(payload), "new version is at the original path");
+        Check(File.ReadAllText(current + UpdateInstaller.BackupSuffix) == "old version", "old version kept as .old until the next start");
+        UpdateInstaller.Cleanup(current, downloads);
+        Check(!File.Exists(current + UpdateInstaller.BackupSuffix) && !Directory.EnumerateFiles(downloads).Any(), "backup and downloads cleaned up");
+    }
+    finally
+    {
+        cts.Cancel();
+        listener.Stop();
+        serverTask.Wait(2000);
+        // An antivirus may still be scanning the downloaded "exe"; leftovers in %TEMP% are harmless.
+        for (int attempt = 0; attempt < 10 && Directory.Exists(folder); attempt++)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (IOException)
+            {
+                Thread.Sleep(300);
+            }
+        }
+    }
+});
+
 Console.WriteLine();
 Console.WriteLine($"{checks} checks, {failures} failed");
 return failures;
@@ -1111,4 +1283,10 @@ internal sealed class FakeCompanionHost : ZeloraTuner.Companion.ICompanionHost
         Actions.Add(action);
         return true;
     }
+}
+
+/// <summary>IProgress that reports synchronously (Progress&lt;T&gt; posts to the thread pool).</summary>
+sealed class SyncProgress(Action<double> report) : IProgress<double>
+{
+    public void Report(double value) => report(value);
 }

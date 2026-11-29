@@ -20,6 +20,15 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Started by the updater: let the previous version close (it is restarting us) before the instance check.
+        int? updatedFrom = null;
+        int after = Array.IndexOf(e.Args, UpdateService.AfterUpdateArgument);
+        if (after >= 0 && after + 1 < e.Args.Length && int.TryParse(e.Args[after + 1], out int oldPid))
+        {
+            updatedFrom = oldPid;
+            WaitForExit(oldPid, TimeSpan.FromSeconds(20));
+        }
+
         // Single instance: a second launch brings the running hub to the front.
         _instanceMutex = new Mutex(initiallyOwned: true, InstanceMutexName, out bool createdNew);
         _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
@@ -36,6 +45,7 @@ public partial class App : Application
         // --data-dir <folder>: use another configuration folder (tests, portable setups).
         int dataDir = Array.IndexOf(e.Args, "--data-dir");
         _services = new AppServices(dataDir >= 0 && dataDir + 1 < e.Args.Length ? new Core.Persistence.AppDataPaths(e.Args[dataDir + 1]) : null);
+        _services.Updates.UpdatedFrom = updatedFrom;
         var window = new MainWindow(_services, new MainViewModel(_services));
         MainWindow = window;
         _services.ShowHubRequested += window.BringToFront;
@@ -68,6 +78,23 @@ public partial class App : Application
             _instanceMutex.Dispose();
         }
         base.OnExit(e);
+    }
+
+    private static void WaitForExit(int processId, TimeSpan timeout)
+    {
+        try
+        {
+            using Process old = Process.GetProcessById(processId);
+            old.WaitForExit(timeout);
+        }
+        catch (ArgumentException)
+        {
+            // already gone
+        }
+        catch (InvalidOperationException)
+        {
+            // already gone
+        }
     }
 
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
