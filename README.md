@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/zelora-logo-dark.png">
+  <img alt="Zelora Tuner" src="assets/brand/zelora-logo-light.png" width="480">
+</picture>
+
 # Zelora Tuner
 
 PC oyunları için performans overlay'i ve telemetri paketi. FPS, kare süresi, %1 / %0.1 low, takılma,
@@ -21,9 +26,15 @@ overlay olarak gösterir, benchmark kaydeder ve analiz eder.
 
 ## Kurulum
 
-1. [Releases](https://github.com/ozgunsero/ZeloraTuner/releases) sayfasından `ZeloraTuner-<sürüm>-win-x64.zip` dosyasını indirip bir klasöre açın.
-2. [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) kurulu olmalıdır.
-3. `ZeloraTuner.DesktopHub.exe` dosyasını çalıştırın. Kare analizi (ETW) için motor yönetici izniyle başlatılır.
+[Releases](https://github.com/ozgunsero/ZeloraTuner/releases) sayfasında iki seçenek vardır:
+
+- **Tek dosya (önerilen):** `ZeloraTuner-<sürüm>-win-x64.exe`. Kurulum ve .NET gerektirmez. Motor, overlay ve
+  oyun içi bileşenler exe'nin içindedir; ilk açılışta `%LOCALAPPDATA%\ZeloraTuner\bin` altına çıkarılır ve her
+  açılışta SHA-256 ile doğrulanır.
+- **Klasör paketi:** `ZeloraTuner-<sürüm>-win-x64.zip`. Bir klasöre açıp `ZeloraTuner.DesktopHub.exe` dosyasını
+  çalıştırın; [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) gerekir.
+
+Kare analizi (ETW) için motor yönetici izniyle başlatılır.
 
 Gereksinimler: Windows 10 22H2 veya Windows 11, x64.
 
@@ -36,8 +47,8 @@ Gereksinimler: Visual Studio 2026 (C++ masaüstü iş yükü, v145 araç takım�
 powershell -ExecutionPolicy Bypass -File tools\make_release.ps1
 ```
 
-Paket `release\` klasörüne yazılır (kaynak ağacının dışında, git tarafından yok sayılır).
-Yardımcı betikler: `tools\gen_sln.py` (çözüm dosyası), `tools\gen_strings.py` (TR/EN/DE kaynak dosyaları).
+Paket ve tek dosya exe `release\` klasörüne yazılır (kaynak ağacının dışında, git tarafından yok sayılır).
+Yardımcı betikler: `tools\brand\render_brand.ps1` (simge ve logo), `tools\gen_sln.py` (çözüm dosyası), `tools\gen_strings.py` (TR/EN/DE kaynak dosyaları).
 
 Testler: `bin\x64\Release\ZeloraTuner.ManagedTests.exe` (C# katmanı, IPC, overlay, kanca, analizör, web sunucu)
 ve `ZeloraTuner.NativeTests.exe` (C++ motoru).

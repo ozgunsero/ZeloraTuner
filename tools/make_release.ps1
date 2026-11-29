@@ -6,15 +6,22 @@
     Output (outside src/, ignored by git):
       release\ZeloraTuner-<version>-win-x64\            ready-to-run folder
       release\ZeloraTuner-<version>-win-x64.zip         the same folder zipped
+      release\ZeloraTuner-<version>-win-x64.exe         single-file build: self-contained (no .NET install
+                                                       needed), native tools embedded and extracted to
+                                                       %LOCALAPPDATA%\ZeloraTuner\bin on first start
       release\ZeloraTuner-<version>-win-x64-symbols.zip PDBs for crash analysis
-      release\SHA256SUMS.txt                            checksums of both archives
+      release\SHA256SUMS.txt                            checksums of the published files
     Test executables, import libraries and PDBs are not part of the main package.
 
 .PARAMETER SkipBuild
-    Package the existing bin\x64\Release output without rebuilding.
+    Package the existing bin\x64\Release output without rebuilding (the single-file exe is still published).
+
+.PARAMETER OnlineRestore
+    Let the single-file publish restore the .NET runtime packs from nuget.org. By default it restores
+    only from the local NuGet cache (%USERPROFILE%\.nuget\packages) and fails if the packs are missing.
 #>
 [CmdletBinding()]
-param([switch]$SkipBuild)
+param([switch]$SkipBuild, [switch]$OnlineRestore)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -84,7 +91,23 @@ $symbolsZip = Join-Path $releaseDir "$name-symbols.zip"
 Compress-Archive -Path (Join-Path $symbolsStage '*') -DestinationPath $symbolsZip -CompressionLevel Optimal
 Remove-Item $symbolsStage -Recurse -Force
 
-$sums = foreach ($archive in @($zip, $symbolsZip)) {
+# --- Single-file exe ---------------------------------------------------------
+Write-Host 'Publishing single-file ZeloraTuner.DesktopHub'
+$singleRoot = Join-Path $root 'obj\singlefile'
+if (Test-Path $singleRoot) { Remove-Item $singleRoot -Recurse -Force }
+$publishArgs = @(
+    'publish', (Join-Path $root 'src\Managed\ZeloraTuner.DesktopHub\ZeloraTuner.DesktopHub.csproj'),
+    '-c', 'Release', '-p:Platform=x64', '-p:ZeloraSingleFile=true',
+    "-p:OutputPath=$singleRoot\bin\", '-p:IntermediateOutputPath=obj\singlefile\',
+    '-o', (Join-Path $singleRoot 'publish'), '-nologo', '-v:minimal'
+)
+if (-not $OnlineRestore) { $publishArgs += @('--source', (Join-Path $env:USERPROFILE '.nuget\packages')) }
+& dotnet @publishArgs
+if ($LASTEXITCODE -ne 0) { throw 'Single-file publish failed (use -OnlineRestore if the runtime packs are not cached).' }
+$singleExe = Join-Path $releaseDir "$name.exe"
+Copy-Item (Join-Path $singleRoot 'publish\ZeloraTuner.DesktopHub.exe') $singleExe
+
+$sums = foreach ($archive in @($zip, $singleExe, $symbolsZip)) {
     '{0}  {1}' -f (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path -Leaf $archive)
 }
 Set-Content -Path (Join-Path $releaseDir 'SHA256SUMS.txt') -Value $sums -Encoding ascii

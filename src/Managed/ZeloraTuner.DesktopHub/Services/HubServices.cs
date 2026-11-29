@@ -69,7 +69,7 @@ public static class EngineLauncher
     public const string ExecutableName = "ZeloraTuner.TelemetryHost.exe";
 
     public static string Resolve(string configuredPath) =>
-        !string.IsNullOrWhiteSpace(configuredPath) ? configuredPath : Path.Combine(AppContext.BaseDirectory, ExecutableName);
+        !string.IsNullOrWhiteSpace(configuredPath) ? configuredPath : Path.Combine(NativePayload.Directory, ExecutableName);
 
     public static EngineStartResult Start(string configuredPath, string languageCode, string pingHost)
     {
@@ -82,7 +82,7 @@ public static class EngineLauncher
         {
             UseShellExecute = true,
             Verb = "runas",
-            WorkingDirectory = Path.GetDirectoryName(path) ?? AppContext.BaseDirectory,
+            WorkingDirectory = Path.GetDirectoryName(path) ?? NativePayload.Directory,
             WindowStyle = ProcessWindowStyle.Minimized,
         };
         info.ArgumentList.Add("--lang");

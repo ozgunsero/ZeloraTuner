@@ -42,6 +42,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ResourceCompile Include="..\Shared\ZeloraIcon.rc" />
+  </ItemGroup>
+  <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="OverlayApp.cpp" />
     <ClCompile Include="OverlayWindow.cpp" />

@@ -56,9 +56,9 @@ public sealed class InGameOverlayService : ObservableObject, IDisposable
         Loc.Instance.LanguageChanged += () => OnPropertyChanged(nameof(StatusText));
     }
 
-    public static string InjectorPath => Path.Combine(AppContext.BaseDirectory, InjectorName);
-    public static string HookDllPath => Path.Combine(AppContext.BaseDirectory, HookDllName);
-    public static string LayerManifestPath => Path.Combine(AppContext.BaseDirectory, LayerManifestName);
+    public static string InjectorPath => Path.Combine(NativePayload.Directory, InjectorName);
+    public static string HookDllPath => Path.Combine(NativePayload.Directory, HookDllName);
+    public static string LayerManifestPath => Path.Combine(NativePayload.Directory, LayerManifestName);
 
     /// <summary>Process the in-game overlay currently draws in (0 = none). Read by the dashboard.</summary>
     public uint ActiveProcessId { get; private set => SetProperty(ref field, value); }
@@ -310,7 +310,7 @@ public sealed class InGameOverlayService : ObservableObject, IDisposable
             UseShellExecute = false,
             CreateNoWindow = true,
             RedirectStandardOutput = true,
-            WorkingDirectory = AppContext.BaseDirectory,
+            WorkingDirectory = NativePayload.Directory,
         };
         foreach (string a in args)
         {

@@ -526,3 +526,22 @@ Hub: Ayarlar → *Web eşlikçisi* kartı (aç/kapat, yerel ağ, kontrol izni, p
   Test uygulamaları, `.lib` / `.exp` ve PDB dosyaları ana pakete girmez.
 
 ![Hakkında](screenshots/about/about.png)
+
+## 33. Marka kimliği ve tek dosya exe
+
+- **Simge ve logo** (`assets/brand/`): turuncu degrade köşeli kare üzerinde lacivert bir "Z"; Z'nin çaprazı,
+  ortasında tek bir sıçrama olan kare süresi çizgisidir. 32 px ve altı için düz çaprazlı sade bir Z kullanılır
+  (`zelora-icon-small.svg`). SVG ana dosyaları ile `tools/brand/render_brand.ps1` aynı geometriyi taşır; betik WPF ile
+  PNG'leri (16–1024 px), PNG girdili çok boyutlu `zelora.ico` dosyasını ve koyu/açık zemin logo kilitlerini üretir.
+  Harici araç gerekmez.
+- **Kullanım:** DesktopHub `ApplicationIcon` ve pencere simgesi; başlık çubuğu ve Hakkında sayfasındaki vektör işaret
+  (`Theme.xaml` içindeki `LogoMark` DrawingImage); yerel exe'ler `src/Native/Shared/ZeloraIcon.rc` ile; web eşlikçisi
+  `wwwroot/icon.svg`.
+- **Tek dosya exe** (`-p:ZeloraSingleFile=true`, `make_release.ps1` tarafından): self-contained, sıkıştırılmış .NET
+  tek dosya yayını. Release yerel dosyaları (`TelemetryHost`, `TelemetryConsole`, `Overlay`, `Injector`,
+  `RenderHook.dll`, Vulkan manifest, lisanslar) `Payload/…` kaynakları olarak gömülür. `NativePayload`, yerel dosyalar
+  exe'nin yanında yoksa bunları `%LOCALAPPDATA%\ZeloraTuner\bin\<içerik özeti>` klasörüne çıkarır, her açılışta SHA-256
+  ile doğrular (değişmiş dosya yeniden yazılır) ve eski özet klasörlerini siler. Motor, overlay, injector ve Vulkan
+  katmanı yolları bu klasörden çözülür; klasör paketi (zip) yan yana dosyalarla aynen çalışmaya devam eder.
+  Yayın, çalışma zamanı paketlerini varsayılan olarak yalnızca yerel NuGet önbelleğinden geri yükler (`-OnlineRestore`
+  ile nuget.org'a izin verilir).

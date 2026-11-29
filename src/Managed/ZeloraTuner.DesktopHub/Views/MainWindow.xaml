@@ -4,7 +4,7 @@
         xmlns:loc="clr-namespace:ZeloraTuner.DesktopHub.Infrastructure"
         xmlns:vm="clr-namespace:ZeloraTuner.DesktopHub.ViewModels"
         xmlns:views="clr-namespace:ZeloraTuner.DesktopHub.Views"
-        Title="Zelora Tuner" Width="1400" Height="880" MinWidth="1120" MinHeight="720"
+        Title="Zelora Tuner" Icon="/Assets/zelora.ico" Width="1400" Height="880" MinWidth="1120" MinHeight="720"
         WindowStartupLocation="CenterScreen" Background="Transparent"
         FontFamily="{StaticResource UiFont}" Foreground="{StaticResource WhiteBrush}">
     <WindowChrome.WindowChrome>
@@ -35,9 +35,7 @@
 
             <!-- ============ Brand ============ -->
             <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
-                <Border Width="26" Height="26" CornerRadius="8" Background="{StaticResource AccentGradientBrush}">
-                    <TextBlock Text="Z" FontWeight="Black" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                </Border>
+                <Image Source="{StaticResource LogoMark}" Width="28" Height="28" />
                 <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="ZELORA TUNER" FontWeight="Bold" FontSize="13" />
                     <TextBlock Text="{loc:Tr App_Subtitle}" FontSize="10" Foreground="{StaticResource MutedBrush}" />

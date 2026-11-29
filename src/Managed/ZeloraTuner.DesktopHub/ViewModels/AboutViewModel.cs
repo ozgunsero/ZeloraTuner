@@ -141,7 +141,7 @@ public sealed class AboutViewModel : ObservableObject
     public ICommand OpenLicensesCommand { get; }
     public ICommand CopyInfoCommand { get; }
 
-    private static string LicenseFolder => Path.Combine(AppContext.BaseDirectory, "licenses");
+    private static string LicenseFolder => Path.Combine(NativePayload.Directory, "licenses");
 
     private static string? ReadResource(string name)
     {

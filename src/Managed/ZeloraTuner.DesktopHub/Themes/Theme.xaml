@@ -41,6 +41,38 @@
         <GradientStop Color="#FFF97316" Offset="0" />
         <GradientStop Color="#FFFB923C" Offset="1" />
     </LinearGradientBrush>
+    <!-- Brand mark (same geometry as assets/brand/zelora-icon.svg, 256 x 256 grid) -->
+    <DrawingImage x:Key="LogoMark">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M56,0 H200 A56,56 0 0 1 256,56 V200 A56,56 0 0 1 200,256 H56 A56,56 0 0 1 0,200 V56 A56,56 0 0 1 56,0 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FFFDBA74" Offset="0" />
+                            <GradientStop Color="#FFF97316" Offset="0.48" />
+                            <GradientStop Color="#FFC2410C" Offset="1" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Geometry="M56,0 H200 A56,56 0 0 1 256,56 V112 H0 V56 A56,56 0 0 1 56,0 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#33FFFFFF" Offset="0" />
+                            <GradientStop Color="#00FFFFFF" Offset="1" />
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#FF0F172A" Geometry="M56,44 H200 V76 H56 Z M56,180 H200 V212 H56 Z" />
+                <DrawingGroup ClipGeometry="M0,76 H256 V180 H0 Z">
+                    <GeometryDrawing Geometry="M220,36 L148,108 L126,94 L114,160 L98,158 L36,220">
+                        <GeometryDrawing.Pen>
+                            <Pen Brush="#FF0F172A" Thickness="28" LineJoin="Round" />
+                        </GeometryDrawing.Pen>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
     <!-- "In-game" backdrop behind the layout designer canvas -->
     <LinearGradientBrush x:Key="GameSceneBrush" StartPoint="0,0" EndPoint="1,1">
         <GradientStop Color="#FF1F3B57" Offset="0" />

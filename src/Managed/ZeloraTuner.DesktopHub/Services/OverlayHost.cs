@@ -46,7 +46,7 @@ public sealed class OverlayHost : ObservableObject, IDisposable
         Loc.Instance.LanguageChanged += () => OnPropertyChanged(nameof(StatusText));
     }
 
-    public static string ExecutablePath => Path.Combine(AppContext.BaseDirectory, ExecutableName);
+    public static string ExecutablePath => Path.Combine(NativePayload.Directory, ExecutableName);
 
     public OverlayHostState State
     {
@@ -124,7 +124,7 @@ public sealed class OverlayHost : ObservableObject, IDisposable
         {
             UseShellExecute = false,
             CreateNoWindow = true,
-            WorkingDirectory = AppContext.BaseDirectory,
+            WorkingDirectory = NativePayload.Directory,
         };
         info.ArgumentList.Add("--parent-pid");
         info.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
