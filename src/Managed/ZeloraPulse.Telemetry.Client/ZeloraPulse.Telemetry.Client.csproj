@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ZeloraPulse.Telemetry</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+</Project>

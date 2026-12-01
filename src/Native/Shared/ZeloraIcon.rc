@@ -1,2 +1,2 @@
-// Application icon shared by the native Zelora Tuner executables (rendered by tools/brand/render_brand.ps1).
-1 ICON "../../../assets/brand/zelora.ico"
+// Application icon shared by the native Zelora Pulse executables (rendered by tools/brand/render_brand.ps1).
+1 ICON "../../../assets/brand/zelora-pulse.ico"

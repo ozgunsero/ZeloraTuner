@@ -1,0 +1,1560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zelora Pulse UI strings (English, neutral). Keys are shared by every UI module; keep all three files in sync. -->
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Title" xml:space="preserve">
+    <value>Zelora Pulse</value>
+  </data>
+  <data name="App_Subtitle" xml:space="preserve">
+    <value>Performance &amp; FPS</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_LayoutEditor" xml:space="preserve">
+    <value>Layout Designer</value>
+  </data>
+  <data name="Nav_Profiles" xml:space="preserve">
+    <value>Game Profiles</value>
+  </data>
+  <data name="Nav_Alerts" xml:space="preserve">
+    <value>Alert Rules</value>
+  </data>
+  <data name="Nav_Hotkeys" xml:space="preserve">
+    <value>Hotkeys</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Conn_Connected" xml:space="preserve">
+    <value>Engine connected</value>
+  </data>
+  <data name="Conn_Stale" xml:space="preserve">
+    <value>Engine not responding</value>
+  </data>
+  <data name="Conn_Disconnected" xml:space="preserve">
+    <value>Engine not running</value>
+  </data>
+  <data name="Conn_StartEngine" xml:space="preserve">
+    <value>Start engine (Admin)</value>
+  </data>
+  <data name="Conn_EngineNotFound" xml:space="preserve">
+    <value>ZeloraPulse.TelemetryHost.exe was not found. Set its path in Settings.</value>
+  </data>
+  <data name="Conn_EngineStartCancelled" xml:space="preserve">
+    <value>Engine start was cancelled.</value>
+  </data>
+  <data name="Conn_EngineStarting" xml:space="preserve">
+    <value>Starting engine…</value>
+  </data>
+  <data name="Conn_EtwMissing" xml:space="preserve">
+    <value>Frame analysis is off: run the engine as administrator.</value>
+  </data>
+  <data name="Dash_Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Dash_NoTarget" xml:space="preserve">
+    <value>No game presenting frames</value>
+  </data>
+  <data name="Dash_Foreground" xml:space="preserve">
+    <value>foreground</value>
+  </data>
+  <data name="Dash_Background" xml:space="preserve">
+    <value>background</value>
+  </data>
+  <data name="Dash_ActiveProfile" xml:space="preserve">
+    <value>Active profile</value>
+  </data>
+  <data name="Dash_OverlayHidden" xml:space="preserve">
+    <value>Overlay hidden</value>
+  </data>
+  <data name="Dash_OverlayVisible" xml:space="preserve">
+    <value>Overlay visible</value>
+  </data>
+  <data name="Dash_DemoData" xml:space="preserve">
+    <value>Showing sample data (engine not connected)</value>
+  </data>
+  <data name="Dash_Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="Card_Frames" xml:space="preserve">
+    <value>Frame Analysis</value>
+  </data>
+  <data name="Card_Cpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="Card_Gpu" xml:space="preserve">
+    <value>Graphics Card</value>
+  </data>
+  <data name="Card_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Card_Disk" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Card_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Card_Bottleneck" xml:space="preserve">
+    <value>Bottleneck</value>
+  </data>
+  <data name="Card_OverlayPreview" xml:space="preserve">
+    <value>Overlay Preview</value>
+  </data>
+  <data name="Card_ActiveAlerts" xml:space="preserve">
+    <value>Active Alerts</value>
+  </data>
+  <data name="Bottleneck_NoData" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="Bottleneck_Gpu" xml:space="preserve">
+    <value>GPU bound</value>
+  </data>
+  <data name="Bottleneck_Cpu" xml:space="preserve">
+    <value>CPU bound</value>
+  </data>
+  <data name="Bottleneck_FrameLimited" xml:space="preserve">
+    <value>FPS cap / V-Sync</value>
+  </data>
+  <data name="Bottleneck_Balanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="Bottleneck_Details" xml:space="preserve">
+    <value>GPU {0} · CPU core {1}</value>
+  </data>
+  <data name="Editor_Layouts" xml:space="preserve">
+    <value>Layouts</value>
+  </data>
+  <data name="Editor_NewLayout" xml:space="preserve">
+    <value>New layout</value>
+  </data>
+  <data name="Editor_DuplicateLayout" xml:space="preserve">
+    <value>Duplicate layout</value>
+  </data>
+  <data name="Editor_DeleteLayout" xml:space="preserve">
+    <value>Delete layout</value>
+  </data>
+  <data name="Editor_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Editor_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Editor_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Editor_AddWidget" xml:space="preserve">
+    <value>Add widget</value>
+  </data>
+  <data name="Editor_Properties" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="Editor_Canvas" xml:space="preserve">
+    <value>Canvas &amp; Theme</value>
+  </data>
+  <data name="Editor_NoSelection" xml:space="preserve">
+    <value>Select a widget on the canvas to edit it.</value>
+  </data>
+  <data name="Editor_Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Editor_Unsaved" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Editor_ShowGrid" xml:space="preserve">
+    <value>Grid</value>
+  </data>
+  <data name="Editor_DeleteWidget" xml:space="preserve">
+    <value>Delete widget</value>
+  </data>
+  <data name="Editor_DuplicateWidget" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Editor_BringFront" xml:space="preserve">
+    <value>Bring to front</value>
+  </data>
+  <data name="Editor_Hint" xml:space="preserve">
+    <value>Drag: move · Bottom-right corner: resize · Arrows: nudge (Shift = 1 px) · Del: delete · Ctrl+Z/Y</value>
+  </data>
+  <data name="Editor_LayoutJsonFilter" xml:space="preserve">
+    <value>Zelora layout (*.json)|*.json</value>
+  </data>
+  <data name="Widget_Text" xml:space="preserve">
+    <value>Text line</value>
+  </data>
+  <data name="Widget_ProgressBar" xml:space="preserve">
+    <value>Progress bar</value>
+  </data>
+  <data name="Widget_Sparkline" xml:space="preserve">
+    <value>Sparkline</value>
+  </data>
+  <data name="Widget_FrameTimeGraph" xml:space="preserve">
+    <value>Frame-time graph</value>
+  </data>
+  <data name="Widget_Bottleneck" xml:space="preserve">
+    <value>Bottleneck indicator</value>
+  </data>
+  <data name="Prop_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Prop_Position" xml:space="preserve">
+    <value>Position (X, Y)</value>
+  </data>
+  <data name="Prop_Size" xml:space="preserve">
+    <value>Size (W, H)</value>
+  </data>
+  <data name="Prop_Metric" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Prop_Label" xml:space="preserve">
+    <value>Label (empty = automatic)</value>
+  </data>
+  <data name="Prop_ShowLabel" xml:space="preserve">
+    <value>Show label</value>
+  </data>
+  <data name="Prop_FontSize" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="Prop_Color" xml:space="preserve">
+    <value>Colour (#RRGGBB, empty = theme)</value>
+  </data>
+  <data name="Prop_Format" xml:space="preserve">
+    <value>Number format (e.g. 0.0)</value>
+  </data>
+  <data name="Prop_ShowUnit" xml:space="preserve">
+    <value>Show unit</value>
+  </data>
+  <data name="Prop_Align" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="Prop_Range" xml:space="preserve">
+    <value>Range (min, max)</value>
+  </data>
+  <data name="Prop_RangeAuto" xml:space="preserve">
+    <value>Range (empty = automatic)</value>
+  </data>
+  <data name="Prop_ShowValue" xml:space="preserve">
+    <value>Show value</value>
+  </data>
+  <data name="Prop_HistorySeconds" xml:space="preserve">
+    <value>History (seconds)</value>
+  </data>
+  <data name="Prop_Fill" xml:space="preserve">
+    <value>Fill area</value>
+  </data>
+  <data name="Prop_HistoryFrames" xml:space="preserve">
+    <value>History (frames)</value>
+  </data>
+  <data name="Prop_MaxMs" xml:space="preserve">
+    <value>Upper bound ms (0 = auto)</value>
+  </data>
+  <data name="Prop_ShowStutters" xml:space="preserve">
+    <value>Mark stutters</value>
+  </data>
+  <data name="Prop_ShowReferenceLines" xml:space="preserve">
+    <value>60/30 FPS lines</value>
+  </data>
+  <data name="Prop_ShowDetails" xml:space="preserve">
+    <value>Show details</value>
+  </data>
+  <data name="Prop_Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="Prop_CanvasSize" xml:space="preserve">
+    <value>Canvas size</value>
+  </data>
+  <data name="Prop_GridSize" xml:space="preserve">
+    <value>Grid spacing</value>
+  </data>
+  <data name="Prop_Anchor" xml:space="preserve">
+    <value>Screen anchor</value>
+  </data>
+  <data name="Prop_Offset" xml:space="preserve">
+    <value>Margin (X, Y)</value>
+  </data>
+  <data name="Prop_Opacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="Prop_Scale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="Prop_RefreshHz" xml:space="preserve">
+    <value>Refresh Hz (0 = monitor)</value>
+  </data>
+  <data name="Prop_Background" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Prop_ShowBackground" xml:space="preserve">
+    <value>Background panel</value>
+  </data>
+  <data name="Prop_Accent" xml:space="preserve">
+    <value>Accent colour</value>
+  </data>
+  <data name="Prop_TextColor" xml:space="preserve">
+    <value>Text colour</value>
+  </data>
+  <data name="Prop_CornerRadius" xml:space="preserve">
+    <value>Corner radius</value>
+  </data>
+  <data name="Prop_FontFamily" xml:space="preserve">
+    <value>Font family</value>
+  </data>
+  <data name="Anchor_TopLeft" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="Anchor_TopCenter" xml:space="preserve">
+    <value>Top centre</value>
+  </data>
+  <data name="Anchor_TopRight" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="Anchor_CenterLeft" xml:space="preserve">
+    <value>Centre left</value>
+  </data>
+  <data name="Anchor_Center" xml:space="preserve">
+    <value>Centre</value>
+  </data>
+  <data name="Anchor_CenterRight" xml:space="preserve">
+    <value>Centre right</value>
+  </data>
+  <data name="Anchor_BottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="Anchor_BottomCenter" xml:space="preserve">
+    <value>Bottom centre</value>
+  </data>
+  <data name="Anchor_BottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="Align_Left" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Align_Center" xml:space="preserve">
+    <value>Centre</value>
+  </data>
+  <data name="Align_Right" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Prof_Add" xml:space="preserve">
+    <value>Add profile</value>
+  </data>
+  <data name="Prof_AddCurrent" xml:space="preserve">
+    <value>Add current game</value>
+  </data>
+  <data name="Prof_Delete" xml:space="preserve">
+    <value>Delete profile</value>
+  </data>
+  <data name="Prof_Name" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="Prof_Processes" xml:space="preserve">
+    <value>Process names (comma separated, e.g. cs2.exe)</value>
+  </data>
+  <data name="Prof_Layout" xml:space="preserve">
+    <value>Overlay layout</value>
+  </data>
+  <data name="Prof_OverlayEnabled" xml:space="preserve">
+    <value>Overlay enabled for this profile</value>
+  </data>
+  <data name="Prof_Default" xml:space="preserve">
+    <value>Default profile (when nothing matches)</value>
+  </data>
+  <data name="Prof_Activate" xml:space="preserve">
+    <value>Activate now</value>
+  </data>
+  <data name="Prof_Active" xml:space="preserve">
+    <value>ACTIVE</value>
+  </data>
+  <data name="Prof_AutoSwitch" xml:space="preserve">
+    <value>Switch profile automatically per game</value>
+  </data>
+  <data name="Prof_NewName" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="Prof_Hint" xml:space="preserve">
+    <value>When the frame-analysis target matches a profile's process name, that profile and its layout become active.</value>
+  </data>
+  <data name="Alert_Add" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="Alert_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Alert_Enabled" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Alert_Metric" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Alert_Op" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Alert_Threshold" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
+  <data name="Alert_Hysteresis" xml:space="preserve">
+    <value>Hysteresis</value>
+  </data>
+  <data name="Alert_Duration" xml:space="preserve">
+    <value>Duration (ms)</value>
+  </data>
+  <data name="Alert_Severity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="Alert_Sound" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Alert_Visual" xml:space="preserve">
+    <value>Visual</value>
+  </data>
+  <data name="Alert_TestSound" xml:space="preserve">
+    <value>Test sound</value>
+  </data>
+  <data name="Alert_None" xml:space="preserve">
+    <value>No active alerts</value>
+  </data>
+  <data name="Alert_Raised" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Alert_Cleared" xml:space="preserve">
+    <value>Back to normal: {0}</value>
+  </data>
+  <data name="Alert_Muted" xml:space="preserve">
+    <value>Alert sounds muted</value>
+  </data>
+  <data name="Alert_Unmuted" xml:space="preserve">
+    <value>Alert sounds unmuted</value>
+  </data>
+  <data name="Alert_Hint" xml:space="preserve">
+    <value>An alert fires once the condition holds for the given duration and clears when the value returns past the threshold by the hysteresis. Alerted metrics turn orange/red in the overlay.</value>
+  </data>
+  <data name="Severity_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Severity_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="Hotkey_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Hotkey_Gesture" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="Hotkey_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Hotkey_Registered" xml:space="preserve">
+    <value>Registered</value>
+  </data>
+  <data name="Hotkey_Conflict" xml:space="preserve">
+    <value>In use by another app</value>
+  </data>
+  <data name="Hotkey_Invalid" xml:space="preserve">
+    <value>Invalid (modifier required)</value>
+  </data>
+  <data name="Hotkey_Unassigned" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Hotkey_Duplicate" xml:space="preserve">
+    <value>Used by another action</value>
+  </data>
+  <data name="Hotkey_Hint" xml:space="preserve">
+    <value>Click a box and press the key combination (Ctrl/Alt/Shift/Win + key). Backspace clears it. Hotkeys also work while a game is focused.</value>
+  </data>
+  <data name="Hotkey_Reset" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="Hotkey_Recording" xml:space="preserve">
+    <value>Press keys…</value>
+  </data>
+  <data name="Action_ToggleOverlay" xml:space="preserve">
+    <value>Show / hide overlay</value>
+  </data>
+  <data name="Action_NextProfile" xml:space="preserve">
+    <value>Next profile</value>
+  </data>
+  <data name="Action_PreviousProfile" xml:space="preserve">
+    <value>Previous profile</value>
+  </data>
+  <data name="Action_ShowHub" xml:space="preserve">
+    <value>Bring control panel to front</value>
+  </data>
+  <data name="Action_MuteAlerts" xml:space="preserve">
+    <value>Mute / unmute alert sounds</value>
+  </data>
+  <data name="Set_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Set_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Set_PollInterval" xml:space="preserve">
+    <value>Telemetry refresh interval (ms)</value>
+  </data>
+  <data name="Set_SoundAlerts" xml:space="preserve">
+    <value>Sound alerts</value>
+  </data>
+  <data name="Set_VisualAlerts" xml:space="preserve">
+    <value>Visual alerts (notification)</value>
+  </data>
+  <data name="Set_Engine" xml:space="preserve">
+    <value>Telemetry engine</value>
+  </data>
+  <data name="Set_EnginePath" xml:space="preserve">
+    <value>Engine path (empty = application folder)</value>
+  </data>
+  <data name="Set_PingHost" xml:space="preserve">
+    <value>Ping target (used when starting the engine)</value>
+  </data>
+  <data name="Set_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Set_DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="Set_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Set_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Set_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Set_IpcVersion" xml:space="preserve">
+    <value>IPC contract</value>
+  </data>
+  <data name="Set_Sources" xml:space="preserve">
+    <value>Active data sources</value>
+  </data>
+  <data name="Set_DroppedFrames" xml:space="preserve">
+    <value>Dropped frame records</value>
+  </data>
+  <data name="Set_ExeFilter" xml:space="preserve">
+    <value>Application (*.exe)|*.exe</value>
+  </data>
+  <data name="Toast_OverlayShown" xml:space="preserve">
+    <value>Overlay shown</value>
+  </data>
+  <data name="Toast_OverlayHidden" xml:space="preserve">
+    <value>Overlay hidden</value>
+  </data>
+  <data name="Toast_ProfileActivated" xml:space="preserve">
+    <value>Profile: {0}</value>
+  </data>
+  <data name="Toast_LayoutSaved" xml:space="preserve">
+    <value>Layout saved: {0}</value>
+  </data>
+  <data name="Msg_DeleteLayoutConfirm" xml:space="preserve">
+    <value>Delete layout '{0}'? Profiles using it switch to the first layout.</value>
+  </data>
+  <data name="Msg_DeleteProfileConfirm" xml:space="preserve">
+    <value>Delete profile '{0}'?</value>
+  </data>
+  <data name="Msg_LastLayout" xml:space="preserve">
+    <value>The last remaining layout cannot be deleted.</value>
+  </data>
+  <data name="Msg_LoadErrors" xml:space="preserve">
+    <value>Some settings files could not be read; defaults were used:</value>
+  </data>
+  <data name="Msg_ImportFailed" xml:space="preserve">
+    <value>Layout import failed: {0}</value>
+  </data>
+  <data name="Msg_ConfirmTitle" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Msg_UnsavedOnSwitch" xml:space="preserve">
+    <value>Save unsaved changes?</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>copy</value>
+  </data>
+  <data name="Set_Overlay" xml:space="preserve">
+    <value>External overlay (mode A)</value>
+  </data>
+  <data name="Set_OverlayEnabled" xml:space="preserve">
+    <value>Run the overlay together with the control panel</value>
+  </data>
+  <data name="Set_OverlayFocusMode" xml:space="preserve">
+    <value>When to show</value>
+  </data>
+  <data name="FocusMode_GameOnly" xml:space="preserve">
+    <value>Only while the game is focused</value>
+  </data>
+  <data name="FocusMode_Always" xml:space="preserve">
+    <value>Always (including the desktop)</value>
+  </data>
+  <data name="Set_OverlayHideFromCapture" xml:space="preserve">
+    <value>Hide from screenshots, recordings and streams</value>
+  </data>
+  <data name="Set_OverlayStatus" xml:space="preserve">
+    <value>Overlay status</value>
+  </data>
+  <data name="Set_OverlayRestart" xml:space="preserve">
+    <value>Restart overlay</value>
+  </data>
+  <data name="Set_OverlayHint" xml:space="preserve">
+    <value>The external overlay is a transparent, click-through window that never takes focus and needs no admin rights. It shows over borderless and windowed games; for games in exclusive fullscreen, switch the game to borderless windowed mode.</value>
+  </data>
+  <data name="OverlayState_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="OverlayState_NotFound" xml:space="preserve">
+    <value>{0} was not found</value>
+  </data>
+  <data name="OverlayState_Crashed" xml:space="preserve">
+    <value>The overlay keeps exiting; see overlay.log for details</value>
+  </data>
+  <data name="OverlayState_Starting" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="OverlayState_Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="OverlayState_Disabled" xml:space="preserve">
+    <value>Hidden (hotkey or profile setting)</value>
+  </data>
+  <data name="OverlayState_WaitingForEngine" xml:space="preserve">
+    <value>Waiting for the telemetry engine</value>
+  </data>
+  <data name="OverlayState_WaitingForGame" xml:space="preserve">
+    <value>Waiting for a game</value>
+  </data>
+  <data name="OverlayState_GameNotFocused" xml:space="preserve">
+    <value>Game in the background: hidden</value>
+  </data>
+  <data name="OverlayState_GraphicsError" xml:space="preserve">
+    <value>Graphics device error; retrying</value>
+  </data>
+  <data name="OverlayState_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="OverlayState_ExclusiveFullscreen" xml:space="preserve">
+    <value>game is in exclusive fullscreen, the overlay may be hidden (use borderless windowed)</value>
+  </data>
+  <data name="OverlayState_Software" xml:space="preserve">
+    <value>software rendering</value>
+  </data>
+  <data name="OverlayState_InGameActive" xml:space="preserve">
+    <value>In-game overlay is drawing (external hidden)</value>
+  </data>
+  <data name="Set_InGame" xml:space="preserve">
+    <value>In-game overlay (mode B)</value>
+  </data>
+  <data name="Set_InGameMode" xml:space="preserve">
+    <value>Draw inside the game</value>
+  </data>
+  <data name="InGameMode_Disabled" xml:space="preserve">
+    <value>Off (always external overlay)</value>
+  </data>
+  <data name="InGameMode_WhitelistOnly" xml:space="preserve">
+    <value>Only in allowed profiles</value>
+  </data>
+  <data name="InGameMode_AllowAll" xml:space="preserve">
+    <value>In all games (except anti-cheat)</value>
+  </data>
+  <data name="Set_InGameStatus" xml:space="preserve">
+    <value>Current game</value>
+  </data>
+  <data name="Set_VulkanLayer" xml:space="preserve">
+    <value>Enable the layer for Vulkan games</value>
+  </data>
+  <data name="Set_VulkanLayerHint" xml:space="preserve">
+    <value>While on, the Vulkan loader loads the layer into every Vulkan app; it only draws in allowed games without anti-cheat and passes every call through elsewhere. Takes effect when the game restarts.</value>
+  </data>
+  <data name="Set_HookBlacklist" xml:space="preserve">
+    <value>Blocked games (comma separated, e.g. game.exe)</value>
+  </data>
+  <data name="Set_HookBuiltIn" xml:space="preserve">
+    <value>Always blocked (games with anti-cheat)</value>
+  </data>
+  <data name="Set_InGameHint" xml:space="preserve">
+    <value>In-game drawing adds the overlay to the game's own frames, so it also shows in exclusive fullscreen. It is never loaded into games with an anti-cheat component; those games, and any failure, use the external overlay (mode A).</value>
+  </data>
+  <data name="InGame_NoGame" xml:space="preserve">
+    <value>No game detected</value>
+  </data>
+  <data name="InGame_Disabled" xml:space="preserve">
+    <value>In-game drawing is off</value>
+  </data>
+  <data name="InGame_NotWhitelisted" xml:space="preserve">
+    <value>{0}: in-game drawing is off in its profile, external overlay in use</value>
+  </data>
+  <data name="InGame_Blocked" xml:space="preserve">
+    <value>{0}: on the block list, external overlay in use</value>
+  </data>
+  <data name="InGame_AntiCheat" xml:space="preserve">
+    <value>{0}: anti-cheat detected ({1}), external overlay in use</value>
+  </data>
+  <data name="InGame_AccessDenied" xml:space="preserve">
+    <value>{0}: the game runs as administrator or protected, external overlay in use</value>
+  </data>
+  <data name="InGame_Unsupported" xml:space="preserve">
+    <value>{0}: {1} is not supported, external overlay in use</value>
+  </data>
+  <data name="InGame_Failed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="InGame_Injecting" xml:space="preserve">
+    <value>{0}: preparing the in-game overlay…</value>
+  </data>
+  <data name="InGame_Waiting" xml:space="preserve">
+    <value>{0}: in-game overlay loaded, waiting for a frame</value>
+  </data>
+  <data name="InGame_Active" xml:space="preserve">
+    <value>{0}: drawing in game ({1}) · {2} FPS · {3} ms/frame</value>
+  </data>
+  <data name="InGame_Hidden" xml:space="preserve">
+    <value>{0}: in-game overlay hidden ({1})</value>
+  </data>
+  <data name="InGame_VulkanNeedsLayer" xml:space="preserve">
+    <value>{0}: Vulkan/OpenGL game; enable the Vulkan layer for in-game drawing (external overlay in use)</value>
+  </data>
+  <data name="InGame_VulkanRestart" xml:space="preserve">
+    <value>{0}: the Vulkan layer takes over after a game restart</value>
+  </data>
+  <data name="InGame_NotFound" xml:space="preserve">
+    <value>ZeloraPulse.Injector.exe / ZeloraPulse.RenderHook.dll not found</value>
+  </data>
+  <data name="Toast_InGameActive" xml:space="preserve">
+    <value>In-game overlay active: {0}</value>
+  </data>
+  <data name="Prof_InGameOverlay" xml:space="preserve">
+    <value>Draw inside this game (mode B)</value>
+  </data>
+  <data name="Prof_InGameOverlayHint" xml:space="preserve">
+    <value>Ignored for games with anti-cheat; the external overlay is used.</value>
+  </data>
+  <data name="Action_ToggleBenchmark" xml:space="preserve">
+    <value>Start / stop benchmark recording</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark recording</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Auto stop (0 = stop with the hotkey)</value>
+  </data>
+  <data name="Bench_Hint" xml:space="preserve">
+    <value>The hotkey (default Ctrl+Shift+B) also works in game. Frame times, sensors and a summary are written as CSV + JSON under benchmarks in the data folder. Frame recording needs the engine running as administrator.</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Start recording</value>
+  </data>
+  <data name="Bench_Stop" xml:space="preserve">
+    <value>Stop recording</value>
+  </data>
+  <data name="Bench_OpenFolder" xml:space="preserve">
+    <value>Recordings folder</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Last recording</value>
+  </data>
+  <data name="Bench_LastSummary" xml:space="preserve">
+    <value>{0} · {1} s · AVG {2} FPS · 1% {3} · 0.1% {4} · {5} stutters</value>
+  </data>
+  <data name="Bench_Started" xml:space="preserve">
+    <value>Benchmark started: {0}</value>
+  </data>
+  <data name="Bench_Saved" xml:space="preserve">
+    <value>Benchmark saved · AVG {0} FPS · 1% {1} FPS</value>
+  </data>
+  <data name="Bench_NoGame" xml:space="preserve">
+    <value>Benchmark: no game presenting frames</value>
+  </data>
+  <data name="Bench_NoFrames" xml:space="preserve">
+    <value>Benchmark: no frames recorded (run the engine as administrator)</value>
+  </data>
+  <data name="Bench_WriteFailed" xml:space="preserve">
+    <value>Benchmark could not be saved: {0}</value>
+  </data>
+  <data name="Bench_RecLabel" xml:space="preserve">
+    <value>REC</value>
+  </data>
+  <data name="Nav_Benchmarks" xml:space="preserve">
+    <value>Benchmark Analysis</value>
+  </data>
+  <data name="BenchA_Hint" xml:space="preserve">
+    <value>Inspect recorded benchmarks, compare them with another run or import a PresentMon CSV.</value>
+  </data>
+  <data name="BenchA_Import" xml:space="preserve">
+    <value>Import PresentMon CSV</value>
+  </data>
+  <data name="BenchA_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="BenchA_Delete" xml:space="preserve">
+    <value>Delete run</value>
+  </data>
+  <data name="BenchA_DeleteConfirm" xml:space="preserve">
+    <value>Permanently delete run '{0}' and its CSV files?</value>
+  </data>
+  <data name="BenchA_Empty" xml:space="preserve">
+    <value>No runs yet. Press Ctrl+Shift+B in game to record, or import a PresentMon CSV.</value>
+  </data>
+  <data name="BenchA_CompareWith" xml:space="preserve">
+    <value>Compare with:</value>
+  </data>
+  <data name="BenchA_NoBaseline" xml:space="preserve">
+    <value>— (no comparison)</value>
+  </data>
+  <data name="BenchA_Baseline" xml:space="preserve">
+    <value>Baseline</value>
+  </data>
+  <data name="BenchA_ThisRun" xml:space="preserve">
+    <value>This run</value>
+  </data>
+  <data name="BenchA_Change" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="BenchA_Metric" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="BenchA_Comparison" xml:space="preserve">
+    <value>Comparison</value>
+  </data>
+  <data name="BenchA_Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="BenchA_Stutters" xml:space="preserve">
+    <value>Stutters</value>
+  </data>
+  <data name="BenchA_Duration" xml:space="preserve">
+    <value>Duration · frames</value>
+  </data>
+  <data name="BenchA_FrameTime" xml:space="preserve">
+    <value>Frame time (ms)</value>
+  </data>
+  <data name="BenchA_FrameTimeChart" xml:space="preserve">
+    <value>Frame time (envelope: min / avg / max, orange dot = stutter)</value>
+  </data>
+  <data name="BenchA_PercentileChart" xml:space="preserve">
+    <value>Percentile curve (ms, 0–99.9 %)</value>
+  </data>
+  <data name="BenchA_HistogramChart" xml:space="preserve">
+    <value>Frame-time distribution (% of frames)</value>
+  </data>
+  <data name="BenchA_SensorChart" xml:space="preserve">
+    <value>Sensors</value>
+  </data>
+  <data name="BenchA_CsvFilter" xml:space="preserve">
+    <value>CSV file (*.csv)|*.csv</value>
+  </data>
+  <data name="BenchA_Imported" xml:space="preserve">
+    <value>Imported: {0} ({1} frames)</value>
+  </data>
+  <data name="BenchA_ImportFailed" xml:space="preserve">
+    <value>Import failed: {0}</value>
+  </data>
+  <data name="BenchA_Metric_AvgFps" xml:space="preserve">
+    <value>Average FPS</value>
+  </data>
+  <data name="BenchA_Metric_Low1" xml:space="preserve">
+    <value>1% low FPS</value>
+  </data>
+  <data name="BenchA_Metric_Low01" xml:space="preserve">
+    <value>0.1% low FPS</value>
+  </data>
+  <data name="BenchA_Metric_FrameTimeAvg" xml:space="preserve">
+    <value>Average frame time (ms)</value>
+  </data>
+  <data name="BenchA_Metric_P99" xml:space="preserve">
+    <value>Frame time P99 (ms)</value>
+  </data>
+  <data name="BenchA_Metric_P999" xml:space="preserve">
+    <value>Frame time P99.9 (ms)</value>
+  </data>
+  <data name="BenchA_Metric_StuttersPerMin" xml:space="preserve">
+    <value>Stutters / min</value>
+  </data>
+  <data name="BenchA_Metric_GpuLoad" xml:space="preserve">
+    <value>GPU load avg (%)</value>
+  </data>
+  <data name="BenchA_Metric_CpuLoad" xml:space="preserve">
+    <value>CPU load avg (%)</value>
+  </data>
+  <data name="BenchA_Metric_GpuTemp" xml:space="preserve">
+    <value>GPU temperature max (°C)</value>
+  </data>
+  <data name="BenchA_Metric_GpuHotspot" xml:space="preserve">
+    <value>GPU hotspot max (°C)</value>
+  </data>
+  <data name="BenchA_Metric_GpuPower" xml:space="preserve">
+    <value>GPU power avg (W)</value>
+  </data>
+  <data name="Web_Title" xml:space="preserve">
+    <value>Web companion (phone / tablet)</value>
+  </data>
+  <data name="Web_Enable" xml:space="preserve">
+    <value>Run the web companion</value>
+  </data>
+  <data name="Web_Lan" xml:space="preserve">
+    <value>Open to devices on the local network (off: this PC only)</value>
+  </data>
+  <data name="Web_AllowControl" xml:space="preserve">
+    <value>Allow remote control (overlay, benchmark, profile)</value>
+  </data>
+  <data name="Web_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Web_Urls" xml:space="preserve">
+    <value>Links (token included)</value>
+  </data>
+  <data name="Web_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Web_Copied" xml:space="preserve">
+    <value>Link copied to the clipboard</value>
+  </data>
+  <data name="Web_NewToken" xml:space="preserve">
+    <value>New token (revokes every device)</value>
+  </data>
+  <data name="Web_Hint" xml:space="preserve">
+    <value>Open the link only on devices you trust; anyone with the token can see the data. With network access Windows Firewall may ask for permission once. The connection is not encrypted (HTTP): use it on trusted home networks only.</value>
+  </data>
+  <data name="Web_StatusOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Web_StatusRunning" xml:space="preserve">
+    <value>Running · port {0} · {1} device(s) connected</value>
+  </data>
+  <data name="Web_StatusError" xml:space="preserve">
+    <value>Could not start: {0}</value>
+  </data>
+  <data name="Web_PortInUse" xml:space="preserve">
+    <value>port {0} is used by another application</value>
+  </data>
+  <data name="Web_Subtitle" xml:space="preserve">
+    <value>Web companion</value>
+  </data>
+  <data name="Web_Connected" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Web_Stale" xml:space="preserve">
+    <value>Engine not responding</value>
+  </data>
+  <data name="Web_Disconnected" xml:space="preserve">
+    <value>Disconnected, reconnecting…</value>
+  </data>
+  <data name="Web_EngineOff" xml:space="preserve">
+    <value>Telemetry engine not running</value>
+  </data>
+  <data name="Web_TabLive" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Web_TabRuns" xml:space="preserve">
+    <value>Runs</value>
+  </data>
+  <data name="Web_Target" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Web_NoGame" xml:space="preserve">
+    <value>No game detected</value>
+  </data>
+  <data name="Web_FrameTime" xml:space="preserve">
+    <value>Frame time (ms)</value>
+  </data>
+  <data name="Web_Controls" xml:space="preserve">
+    <value>Control</value>
+  </data>
+  <data name="Web_ShowOverlay" xml:space="preserve">
+    <value>Show overlay</value>
+  </data>
+  <data name="Web_HideOverlay" xml:space="preserve">
+    <value>Hide overlay</value>
+  </data>
+  <data name="Web_StartBenchmark" xml:space="preserve">
+    <value>Start benchmark</value>
+  </data>
+  <data name="Web_StopBenchmark" xml:space="preserve">
+    <value>Stop benchmark</value>
+  </data>
+  <data name="Web_PrevProfile" xml:space="preserve">
+    <value>Previous profile</value>
+  </data>
+  <data name="Web_NextProfile" xml:space="preserve">
+    <value>Next profile</value>
+  </data>
+  <data name="Web_MuteAlerts" xml:space="preserve">
+    <value>Mute / unmute alerts</value>
+  </data>
+  <data name="Web_Runs" xml:space="preserve">
+    <value>Benchmark runs</value>
+  </data>
+  <data name="Web_NoRuns" xml:space="preserve">
+    <value>No runs yet.</value>
+  </data>
+  <data name="Web_RunFrameTime" xml:space="preserve">
+    <value>Frame time (ms)</value>
+  </data>
+  <data name="Web_RunPercentile" xml:space="preserve">
+    <value>Percentile curve (ms)</value>
+  </data>
+  <data name="Web_RunFps" xml:space="preserve">
+    <value>FPS (1 s)</value>
+  </data>
+  <data name="Web_Avg" xml:space="preserve">
+    <value>Avg FPS</value>
+  </data>
+  <data name="Web_Low1" xml:space="preserve">
+    <value>1% Low</value>
+  </data>
+  <data name="Web_Low01" xml:space="preserve">
+    <value>0.1% Low</value>
+  </data>
+  <data name="Web_P99" xml:space="preserve">
+    <value>P99</value>
+  </data>
+  <data name="Web_Stutters" xml:space="preserve">
+    <value>Stutters</value>
+  </data>
+  <data name="Web_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Web_ActionFailed" xml:space="preserve">
+    <value>The action could not run (no game or control disabled).</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_Hint" xml:space="preserve">
+    <value>Version, license and third-party components</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Performance overlay and telemetry suite for PC games</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="About_Build" xml:space="preserve">
+    <value>Build</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET runtime</value>
+  </data>
+  <data name="About_Os" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="About_Ipc" xml:space="preserve">
+    <value>IPC protocol</value>
+  </data>
+  <data name="About_InstallFolder" xml:space="preserve">
+    <value>Install folder</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="About_CopyInfo" xml:space="preserve">
+    <value>Copy details</value>
+  </data>
+  <data name="About_Copied" xml:space="preserve">
+    <value>Version details copied to the clipboard.</value>
+  </data>
+  <data name="About_ProjectPage" xml:space="preserve">
+    <value>Project page</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="About_LicenseSummary" xml:space="preserve">
+    <value>Zelora Pulse is licensed under the Apache License 2.0. The software is provided "AS IS", without warranty of any kind; the terms for use, modification and distribution are in the license text.</value>
+  </data>
+  <data name="About_ShowLicense" xml:space="preserve">
+    <value>Show license text</value>
+  </data>
+  <data name="About_OpenLicenses" xml:space="preserve">
+    <value>Open license files</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Third-party components</value>
+  </data>
+  <data name="About_ThirdPartyHint" xml:space="preserve">
+    <value>Zelora Pulse uses the open-source components below. Click a row to open its license.</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="About_TabLicense" xml:space="preserve">
+    <value>Apache 2.0 License</value>
+  </data>
+  <data name="About_ColComponent" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="About_ColUsage" xml:space="preserve">
+    <value>Used for</value>
+  </data>
+  <data name="About_ColShipping" xml:space="preserve">
+    <value>Distribution</value>
+  </data>
+  <data name="About_ThirdPartySummary" xml:space="preserve">
+    <value>The open-source components used, with their versions and licenses.</value>
+  </data>
+  <data name="About_ShowThirdParty" xml:space="preserve">
+    <value>Show third-party licenses</value>
+  </data>
+  <data name="Set_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Set_ThemeHint" xml:space="preserve">
+    <value>Every colour theme works in day and night mode. The theme applies immediately.</value>
+  </data>
+  <data name="Set_Appearance" xml:space="preserve">
+    <value>Day / night</value>
+  </data>
+  <data name="Appearance_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Appearance_Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Appearance_Night" xml:space="preserve">
+    <value>Night</value>
+  </data>
+  <data name="Theme_pulse" xml:space="preserve">
+    <value>Pulse</value>
+  </data>
+  <data name="Theme_nebula" xml:space="preserve">
+    <value>Nebula</value>
+  </data>
+  <data name="Theme_glacier" xml:space="preserve">
+    <value>Glacier</value>
+  </data>
+  <data name="Theme_aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="Theme_crimson" xml:space="preserve">
+    <value>Crimson</value>
+  </data>
+  <data name="ThemeDesc_pulse" xml:space="preserve">
+    <value>Anthracite, orange and neon blue (default)</value>
+  </data>
+  <data name="ThemeDesc_nebula" xml:space="preserve">
+    <value>Deep navy, neon violet and rose</value>
+  </data>
+  <data name="ThemeDesc_glacier" xml:space="preserve">
+    <value>Cool slate and ice cyan</value>
+  </data>
+  <data name="ThemeDesc_aurora" xml:space="preserve">
+    <value>Deep teal and emerald</value>
+  </data>
+  <data name="ThemeDesc_crimson" xml:space="preserve">
+    <value>Dark wine and rose</value>
+  </data>
+  <data name="Editor_ArrangeVertical" xml:space="preserve">
+    <value>Stack vertically</value>
+  </data>
+  <data name="Editor_ArrangeHorizontal" xml:space="preserve">
+    <value>Line up horizontally</value>
+  </data>
+  <data name="Editor_ArrangeVerticalHint" xml:space="preserve">
+    <value>Stacks the widgets in one column and fits the canvas (can be undone)</value>
+  </data>
+  <data name="Editor_ArrangeHorizontalHint" xml:space="preserve">
+    <value>Lines the widgets up in one row: a bar for the top or bottom of the screen (can be undone)</value>
+  </data>
+  <data name="Prop_BackgroundOpacity" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Prop_BackgroundOpacityHint" xml:space="preserve">
+    <value>Strength of the background panel: 0 % off, 100 % the chosen colour as is. Text keeps a shadow at low values to stay readable.</value>
+  </data>
+  <data name="About_OsComponents" xml:space="preserve">
+    <value>The Windows SDK, DirectX, Direct2D, DirectComposition, ETW and the Segoe fonts are part of the operating system; they are used through their public APIs and are not redistributed.</value>
+  </data>
+  <data name="About_Ship_Compiled" xml:space="preserve">
+    <value>Compiled in</value>
+  </data>
+  <data name="About_Ship_BuildOnly" xml:space="preserve">
+    <value>Build time only</value>
+  </data>
+  <data name="About_Ship_Separate" xml:space="preserve">
+    <value>Installed separately</value>
+  </data>
+  <data name="About_Use_ImGui" xml:space="preserve">
+    <value>In-game overlay UI (RenderHook)</value>
+  </data>
+  <data name="About_Use_Stb" xml:space="preserve">
+    <value>Font atlas and text layout (inside Dear ImGui)</value>
+  </data>
+  <data name="About_Use_Vulkan" xml:space="preserve">
+    <value>Vulkan layer header files</value>
+  </data>
+  <data name="About_Use_DotNet" xml:space="preserve">
+    <value>Control hub and web companion</value>
+  </data>
+  <data name="About_LicenseMissing" xml:space="preserve">
+    <value>License text not found.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Upd_AutoCheck" xml:space="preserve">
+    <value>Check for a new version at start-up and every 6 hours</value>
+  </data>
+  <data name="Upd_Hint" xml:space="preserve">
+    <value>Installing always asks first. The single-file exe is replaced where it is, so the file on your desktop and its shortcuts keep working.</value>
+  </data>
+  <data name="Upd_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Upd_Notes" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Upd_Idle" xml:space="preserve">
+    <value>Installed version: v{0}.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Checking for a new version…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Zelora Pulse is up to date (v{0}).</value>
+  </data>
+  <data name="Upd_Available" xml:space="preserve">
+    <value>A new version is available: v{0} (installed: v{1}).</value>
+  </data>
+  <data name="Upd_FolderMode" xml:space="preserve">
+    <value>This copy runs from the folder package; Update opens the download page.</value>
+  </data>
+  <data name="Upd_Banner" xml:space="preserve">
+    <value>Zelora Pulse v{0} is out. Update now?</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>Downloading… {0}%</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Installing; the app will restart…</value>
+  </data>
+  <data name="Upd_Updated" xml:space="preserve">
+    <value>Zelora Pulse was updated to v{0}.</value>
+  </data>
+  <data name="Upd_Failed" xml:space="preserve">
+    <value>The update failed: {0}</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates: {0}</value>
+  </data>
+  <data name="Upd_NotWritable" xml:space="preserve">
+    <value>The app's folder is not writable ({0}). Move the exe to a writable folder such as the desktop.</value>
+  </data>
+  <data name="Upd_ErrChecksum" xml:space="preserve">
+    <value>the download's SHA-256 did not match; nothing was installed</value>
+  </data>
+  <data name="Upd_ErrNoChecksums" xml:space="preserve">
+    <value>the release has no SHA256SUMS.txt; not installed for safety</value>
+  </data>
+  <data name="Upd_ErrNoAsset" xml:space="preserve">
+    <value>the release has no single-file exe</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>the download was incomplete</value>
+  </data>
+  <data name="Upd_ErrNetwork" xml:space="preserve">
+    <value>GitHub could not be reached</value>
+  </data>
+  <data name="Metric_FpsInstant" xml:space="preserve">
+    <value>FPS (instant)</value>
+  </data>
+  <data name="MetricShort_FpsInstant" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Metric_FpsAverage" xml:space="preserve">
+    <value>FPS (average)</value>
+  </data>
+  <data name="MetricShort_FpsAverage" xml:space="preserve">
+    <value>AVG</value>
+  </data>
+  <data name="Metric_FpsLow1" xml:space="preserve">
+    <value>1% Low</value>
+  </data>
+  <data name="MetricShort_FpsLow1" xml:space="preserve">
+    <value>1%</value>
+  </data>
+  <data name="Metric_FpsLow01" xml:space="preserve">
+    <value>0.1% Low</value>
+  </data>
+  <data name="MetricShort_FpsLow01" xml:space="preserve">
+    <value>0.1%</value>
+  </data>
+  <data name="Metric_FrameTime" xml:space="preserve">
+    <value>Frame time</value>
+  </data>
+  <data name="MetricShort_FrameTime" xml:space="preserve">
+    <value>FT</value>
+  </data>
+  <data name="Metric_FrameTimeAvg" xml:space="preserve">
+    <value>Frame time (avg)</value>
+  </data>
+  <data name="MetricShort_FrameTimeAvg" xml:space="preserve">
+    <value>FT AVG</value>
+  </data>
+  <data name="Metric_FrameTimeP99" xml:space="preserve">
+    <value>Frame time P99</value>
+  </data>
+  <data name="MetricShort_FrameTimeP99" xml:space="preserve">
+    <value>P99</value>
+  </data>
+  <data name="Metric_FrameTimeP999" xml:space="preserve">
+    <value>Frame time P99.9</value>
+  </data>
+  <data name="MetricShort_FrameTimeP999" xml:space="preserve">
+    <value>P99.9</value>
+  </data>
+  <data name="Metric_PresentApi" xml:space="preserve">
+    <value>Present API time</value>
+  </data>
+  <data name="MetricShort_PresentApi" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="Metric_StuttersWindow" xml:space="preserve">
+    <value>Stutters (window)</value>
+  </data>
+  <data name="MetricShort_StuttersWindow" xml:space="preserve">
+    <value>STUTTER</value>
+  </data>
+  <data name="Metric_CpuLoad" xml:space="preserve">
+    <value>CPU load</value>
+  </data>
+  <data name="MetricShort_CpuLoad" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Metric_CpuMaxCoreLoad" xml:space="preserve">
+    <value>CPU busiest core</value>
+  </data>
+  <data name="MetricShort_CpuMaxCoreLoad" xml:space="preserve">
+    <value>CPU MAX</value>
+  </data>
+  <data name="Metric_CpuClockAvg" xml:space="preserve">
+    <value>CPU clock (avg)</value>
+  </data>
+  <data name="MetricShort_CpuClockAvg" xml:space="preserve">
+    <value>CPU MHz</value>
+  </data>
+  <data name="Metric_CpuClockMax" xml:space="preserve">
+    <value>CPU clock (max)</value>
+  </data>
+  <data name="MetricShort_CpuClockMax" xml:space="preserve">
+    <value>CPU MHz</value>
+  </data>
+  <data name="Metric_CpuPackageTemp" xml:space="preserve">
+    <value>CPU package temperature</value>
+  </data>
+  <data name="MetricShort_CpuPackageTemp" xml:space="preserve">
+    <value>CPU °C</value>
+  </data>
+  <data name="Metric_CpuMaxCoreTemp" xml:space="preserve">
+    <value>CPU hottest core</value>
+  </data>
+  <data name="MetricShort_CpuMaxCoreTemp" xml:space="preserve">
+    <value>CORE °C</value>
+  </data>
+  <data name="Metric_CpuPackagePower" xml:space="preserve">
+    <value>CPU package power</value>
+  </data>
+  <data name="MetricShort_CpuPackagePower" xml:space="preserve">
+    <value>CPU W</value>
+  </data>
+  <data name="Metric_GpuLoad" xml:space="preserve">
+    <value>GPU load</value>
+  </data>
+  <data name="MetricShort_GpuLoad" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Metric_GpuCoreClock" xml:space="preserve">
+    <value>GPU core clock</value>
+  </data>
+  <data name="MetricShort_GpuCoreClock" xml:space="preserve">
+    <value>GPU MHz</value>
+  </data>
+  <data name="Metric_GpuMemClock" xml:space="preserve">
+    <value>GPU memory clock</value>
+  </data>
+  <data name="MetricShort_GpuMemClock" xml:space="preserve">
+    <value>VRAM MHz</value>
+  </data>
+  <data name="Metric_GpuTemp" xml:space="preserve">
+    <value>GPU temperature</value>
+  </data>
+  <data name="MetricShort_GpuTemp" xml:space="preserve">
+    <value>GPU °C</value>
+  </data>
+  <data name="Metric_GpuHotspot" xml:space="preserve">
+    <value>GPU hotspot</value>
+  </data>
+  <data name="MetricShort_GpuHotspot" xml:space="preserve">
+    <value>HOTSPOT</value>
+  </data>
+  <data name="Metric_GpuMemJunction" xml:space="preserve">
+    <value>GPU memory junction</value>
+  </data>
+  <data name="MetricShort_GpuMemJunction" xml:space="preserve">
+    <value>VRAM °C</value>
+  </data>
+  <data name="Metric_GpuPower" xml:space="preserve">
+    <value>GPU power</value>
+  </data>
+  <data name="MetricShort_GpuPower" xml:space="preserve">
+    <value>GPU W</value>
+  </data>
+  <data name="Metric_GpuPowerLimitPct" xml:space="preserve">
+    <value>GPU power limit usage</value>
+  </data>
+  <data name="MetricShort_GpuPowerLimitPct" xml:space="preserve">
+    <value>PWR %</value>
+  </data>
+  <data name="Metric_GpuFanRpm" xml:space="preserve">
+    <value>GPU fan speed</value>
+  </data>
+  <data name="MetricShort_GpuFanRpm" xml:space="preserve">
+    <value>FAN</value>
+  </data>
+  <data name="Metric_GpuFanPct" xml:space="preserve">
+    <value>GPU fan duty</value>
+  </data>
+  <data name="MetricShort_GpuFanPct" xml:space="preserve">
+    <value>FAN %</value>
+  </data>
+  <data name="Metric_GpuVramUsed" xml:space="preserve">
+    <value>VRAM used</value>
+  </data>
+  <data name="MetricShort_GpuVramUsed" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Metric_GpuVramPct" xml:space="preserve">
+    <value>VRAM usage</value>
+  </data>
+  <data name="MetricShort_GpuVramPct" xml:space="preserve">
+    <value>VRAM %</value>
+  </data>
+  <data name="Metric_GpuMemControllerLoad" xml:space="preserve">
+    <value>GPU memory controller load</value>
+  </data>
+  <data name="MetricShort_GpuMemControllerLoad" xml:space="preserve">
+    <value>MC %</value>
+  </data>
+  <data name="Metric_MemUsed" xml:space="preserve">
+    <value>RAM used</value>
+  </data>
+  <data name="MetricShort_MemUsed" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Metric_MemLoad" xml:space="preserve">
+    <value>RAM usage</value>
+  </data>
+  <data name="MetricShort_MemLoad" xml:space="preserve">
+    <value>RAM %</value>
+  </data>
+  <data name="Metric_MemPageFaults" xml:space="preserve">
+    <value>Page faults</value>
+  </data>
+  <data name="MetricShort_MemPageFaults" xml:space="preserve">
+    <value>PF</value>
+  </data>
+  <data name="Metric_MemHardFaults" xml:space="preserve">
+    <value>Hard page faults</value>
+  </data>
+  <data name="MetricShort_MemHardFaults" xml:space="preserve">
+    <value>HPF</value>
+  </data>
+  <data name="Metric_DiskRead" xml:space="preserve">
+    <value>Disk read</value>
+  </data>
+  <data name="MetricShort_DiskRead" xml:space="preserve">
+    <value>DISK R</value>
+  </data>
+  <data name="Metric_DiskWrite" xml:space="preserve">
+    <value>Disk write</value>
+  </data>
+  <data name="MetricShort_DiskWrite" xml:space="preserve">
+    <value>DISK W</value>
+  </data>
+  <data name="Metric_DiskActive" xml:space="preserve">
+    <value>Disk active time</value>
+  </data>
+  <data name="MetricShort_DiskActive" xml:space="preserve">
+    <value>DISK %</value>
+  </data>
+  <data name="Metric_NetPing" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="MetricShort_NetPing" xml:space="preserve">
+    <value>PING</value>
+  </data>
+  <data name="Metric_NetJitter" xml:space="preserve">
+    <value>Jitter</value>
+  </data>
+  <data name="MetricShort_NetJitter" xml:space="preserve">
+    <value>JITTER</value>
+  </data>
+  <data name="Metric_NetLoss" xml:space="preserve">
+    <value>Packet loss</value>
+  </data>
+  <data name="MetricShort_NetLoss" xml:space="preserve">
+    <value>LOSS</value>
+  </data>
+  <data name="Metric_NetDown" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="MetricShort_NetDown" xml:space="preserve">
+    <value>↓</value>
+  </data>
+  <data name="Metric_NetUp" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="MetricShort_NetUp" xml:space="preserve">
+    <value>↑</value>
+  </data>
+</root>

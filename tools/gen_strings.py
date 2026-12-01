@@ -1,4 +1,4 @@
-# Generates Strings.resx / Strings.tr.resx / Strings.de.resx for ZeloraTuner.Localization.
+# Generates Strings.resx / Strings.tr.resx / Strings.de.resx for ZeloraPulse.Localization.
 import os, sys
 from xml.sax.saxutils import escape
 
@@ -6,8 +6,8 @@ out_dir = sys.argv[1]
 
 # key, TR, EN, DE
 S = [
-("App_Title", "Zelora Tuner", "Zelora Tuner", "Zelora Tuner"),
-("App_Subtitle", "Performans ve Telemetri", "Performance & Telemetry", "Leistung & Telemetrie"),
+("App_Title", "Zelora Pulse", "Zelora Pulse", "Zelora Pulse"),
+("App_Subtitle", "Performans ve FPS", "Performance & FPS", "Leistung & FPS"),
 ("Nav_Dashboard", "Pano", "Dashboard", "Übersicht"),
 ("Nav_LayoutEditor", "Düzen Tasarımcısı", "Layout Designer", "Layout-Designer"),
 ("Nav_Profiles", "Oyun Profilleri", "Game Profiles", "Spielprofile"),
@@ -18,7 +18,7 @@ S = [
 ("Conn_Stale", "Motor yanıt vermiyor", "Engine not responding", "Engine reagiert nicht"),
 ("Conn_Disconnected", "Motor çalışmıyor", "Engine not running", "Engine läuft nicht"),
 ("Conn_StartEngine", "Motoru başlat (Yönetici)", "Start engine (Admin)", "Engine starten (Admin)"),
-("Conn_EngineNotFound", "ZeloraTuner.TelemetryHost.exe bulunamadı. Yolunu Ayarlar'dan belirtin.", "ZeloraTuner.TelemetryHost.exe was not found. Set its path in Settings.", "ZeloraTuner.TelemetryHost.exe wurde nicht gefunden. Pfad in den Einstellungen festlegen."),
+("Conn_EngineNotFound", "ZeloraPulse.TelemetryHost.exe bulunamadı. Yolunu Ayarlar'dan belirtin.", "ZeloraPulse.TelemetryHost.exe was not found. Set its path in Settings.", "ZeloraPulse.TelemetryHost.exe wurde nicht gefunden. Pfad in den Einstellungen festlegen."),
 ("Conn_EngineStartCancelled", "Motor başlatma iptal edildi.", "Engine start was cancelled.", "Engine-Start wurde abgebrochen."),
 ("Conn_EngineStarting", "Motor başlatılıyor…", "Starting engine…", "Engine wird gestartet…"),
 ("Conn_EtwMissing", "Kare analizi kapalı: motoru yönetici olarak çalıştırın.", "Frame analysis is off: run the engine as administrator.", "Frame-Analyse aus: Engine als Administrator starten."),
@@ -246,7 +246,7 @@ S = [
 ("InGame_Hidden", "{0}: oyun içi overlay gizli ({1})", "{0}: in-game overlay hidden ({1})", "{0}: In-Game-Overlay ausgeblendet ({1})"),
 ("InGame_VulkanNeedsLayer", "{0}: Vulkan/OpenGL oyunu; oyun içi çizim için Vulkan katmanını açın (harici overlay kullanılıyor)", "{0}: Vulkan/OpenGL game; enable the Vulkan layer for in-game drawing (external overlay in use)", "{0}: Vulkan/OpenGL-Spiel; für In-Game-Zeichnen die Vulkan-Ebene aktivieren (externes Overlay aktiv)"),
 ("InGame_VulkanRestart", "{0}: Vulkan katmanı oyun yeniden başlatılınca devreye girer", "{0}: the Vulkan layer takes over after a game restart", "{0}: die Vulkan-Ebene greift nach einem Spielneustart"),
-("InGame_NotFound", "ZeloraTuner.Injector.exe / ZeloraTuner.RenderHook.dll bulunamadı", "ZeloraTuner.Injector.exe / ZeloraTuner.RenderHook.dll not found", "ZeloraTuner.Injector.exe / ZeloraTuner.RenderHook.dll nicht gefunden"),
+("InGame_NotFound", "ZeloraPulse.Injector.exe / ZeloraPulse.RenderHook.dll bulunamadı", "ZeloraPulse.Injector.exe / ZeloraPulse.RenderHook.dll not found", "ZeloraPulse.Injector.exe / ZeloraPulse.RenderHook.dll nicht gefunden"),
 ("Toast_InGameActive", "Oyun içi overlay etkin: {0}", "In-game overlay active: {0}", "In-Game-Overlay aktiv: {0}"),
 ("Prof_InGameOverlay", "Bu oyunda oyun içi çizim (mod B)", "Draw inside this game (mode B)", "In diesem Spiel zeichnen (Modus B)"),
 ("Prof_InGameOverlayHint", "Anti-cheat kullanan oyunlarda yok sayılır; harici overlay kullanılır.", "Ignored for games with anti-cheat; the external overlay is used.", "Bei Spielen mit Anti-Cheat ignoriert; das externe Overlay wird genutzt."),
@@ -360,11 +360,40 @@ S = [
 ("About_Copied", "Sürüm bilgileri panoya kopyalandı.", "Version details copied to the clipboard.", "Versionsdetails in die Zwischenablage kopiert."),
 ("About_ProjectPage", "Proje sayfası", "Project page", "Projektseite"),
 ("About_License", "Lisans", "License", "Lizenz"),
-("About_LicenseSummary", "Zelora Tuner, Apache License 2.0 ile lisanslanmıştır. Yazılım \"OLDUĞU GİBİ\", hiçbir garanti olmaksızın sunulur; kullanım, değiştirme ve dağıtım koşulları lisans metnindedir.", "Zelora Tuner is licensed under the Apache License 2.0. The software is provided \"AS IS\", without warranty of any kind; the terms for use, modification and distribution are in the license text.", "Zelora Tuner steht unter der Apache License 2.0. Die Software wird \"WIE BESEHEN\" ohne jegliche Gewährleistung bereitgestellt; die Bedingungen für Nutzung, Änderung und Weitergabe stehen im Lizenztext."),
+("About_LicenseSummary", "Zelora Pulse, Apache License 2.0 ile lisanslanmıştır. Yazılım \"OLDUĞU GİBİ\", hiçbir garanti olmaksızın sunulur; kullanım, değiştirme ve dağıtım koşulları lisans metnindedir.", "Zelora Pulse is licensed under the Apache License 2.0. The software is provided \"AS IS\", without warranty of any kind; the terms for use, modification and distribution are in the license text.", "Zelora Pulse steht unter der Apache License 2.0. Die Software wird \"WIE BESEHEN\" ohne jegliche Gewährleistung bereitgestellt; die Bedingungen für Nutzung, Änderung und Weitergabe stehen im Lizenztext."),
 ("About_ShowLicense", "Lisans metnini göster", "Show license text", "Lizenztext anzeigen"),
 ("About_OpenLicenses", "Lisans dosyalarını aç", "Open license files", "Lizenzdateien öffnen"),
 ("About_ThirdParty", "Üçüncü parti bileşenler", "Third-party components", "Drittanbieter-Komponenten"),
-("About_ThirdPartyHint", "Zelora Tuner aşağıdaki açık kaynak bileşenleri kullanır. Lisans metnini görmek için birini seçin.", "Zelora Tuner uses the open-source components below. Select one to read its license.", "Zelora Tuner nutzt die folgenden Open-Source-Komponenten. Wählen Sie eine aus, um ihre Lizenz zu lesen."),
+("About_ThirdPartyHint", "Zelora Pulse aşağıdaki açık kaynak bileşenleri kullanır. Lisans metnini açmak için bir satıra tıklayın.", "Zelora Pulse uses the open-source components below. Click a row to open its license.", "Zelora Pulse nutzt die folgenden Open-Source-Komponenten. Klicken Sie auf eine Zeile, um ihre Lizenz zu öffnen."),
+("Common_Close", "Kapat", "Close", "Schließen"),
+("About_TabLicense", "Apache 2.0 Lisansı", "Apache 2.0 License", "Apache-2.0-Lizenz"),
+("About_ColComponent", "Bileşen", "Component", "Komponente"),
+("About_ColUsage", "Kullanım", "Used for", "Verwendung"),
+("About_ColShipping", "Dağıtım", "Distribution", "Auslieferung"),
+("About_ThirdPartySummary", "Kullanılan açık kaynak bileşenler, sürümleri ve lisansları.", "The open-source components used, with their versions and licenses.", "Die verwendeten Open-Source-Komponenten mit Versionen und Lizenzen."),
+("About_ShowThirdParty", "Üçüncü parti lisansları göster", "Show third-party licenses", "Drittanbieter-Lizenzen anzeigen"),
+("Set_Theme", "Tema", "Theme", "Design"),
+("Set_ThemeHint", "Her renk teması gündüz ve gece modunda çalışır. Tema hemen uygulanır.", "Every colour theme works in day and night mode. The theme applies immediately.", "Jedes Farbdesign funktioniert im Tag- und Nachtmodus. Das Design wird sofort angewendet."),
+("Set_Appearance", "Gündüz / gece", "Day / night", "Tag / Nacht"),
+("Appearance_System", "Sistem", "System", "System"),
+("Appearance_Day", "Gündüz", "Day", "Tag"),
+("Appearance_Night", "Gece", "Night", "Nacht"),
+("Theme_pulse", "Pulse", "Pulse", "Pulse"),
+("Theme_nebula", "Nebula", "Nebula", "Nebula"),
+("Theme_glacier", "Glacier", "Glacier", "Glacier"),
+("Theme_aurora", "Aurora", "Aurora", "Aurora"),
+("Theme_crimson", "Crimson", "Crimson", "Crimson"),
+("ThemeDesc_pulse", "Antrasit, turuncu ve neon mavi (varsayılan)", "Anthracite, orange and neon blue (default)", "Anthrazit, Orange und Neonblau (Standard)"),
+("ThemeDesc_nebula", "Gece mavisi, neon mor ve gül", "Deep navy, neon violet and rose", "Nachtblau, Neonviolett und Rosé"),
+("ThemeDesc_glacier", "Soğuk arduvaz ve buz mavisi", "Cool slate and ice cyan", "Kühles Schiefergrau und Eiscyan"),
+("ThemeDesc_aurora", "Koyu petrol ve zümrüt yeşili", "Deep teal and emerald", "Tiefes Petrol und Smaragd"),
+("ThemeDesc_crimson", "Koyu şarap ve gül kurusu", "Dark wine and rose", "Dunkler Wein und Rosé"),
+("Editor_ArrangeVertical", "Dikey diz", "Stack vertically", "Vertikal anordnen"),
+("Editor_ArrangeHorizontal", "Yatay diz", "Line up horizontally", "Horizontal anordnen"),
+("Editor_ArrangeVerticalHint", "Widget'ları tek sütunda alt alta dizer ve tuvali sığdırır (geri alınabilir)", "Stacks the widgets in one column and fits the canvas (can be undone)", "Ordnet die Widgets in einer Spalte an und passt die Fläche an (rückgängig machbar)"),
+("Editor_ArrangeHorizontalHint", "Widget'ları tek satırda yan yana dizer; ekranın üstü veya altı için çubuk düzeni (geri alınabilir)", "Lines the widgets up in one row: a bar for the top or bottom of the screen (can be undone)", "Ordnet die Widgets in einer Zeile an: eine Leiste für den oberen oder unteren Bildschirmrand (rückgängig machbar)"),
+("Prop_BackgroundOpacity", "Arka plan", "Background", "Hintergrund"),
+("Prop_BackgroundOpacityHint", "Arka plan panelinin yoğunluğu: %0 kapalı, %100 seçilen renk olduğu gibi. Yazılar düşük değerlerde gölgeyle okunur kalır.", "Strength of the background panel: 0 % off, 100 % the chosen colour as is. Text keeps a shadow at low values to stay readable.", "Stärke des Hintergrundfelds: 0 % aus, 100 % die gewählte Farbe. Bei niedrigen Werten bleibt Text dank Schatten lesbar."),
 ("About_OsComponents", "Windows SDK, DirectX, Direct2D, DirectComposition, ETW ve Segoe yazı tipleri işletim sisteminin parçasıdır; genel API'leri üzerinden kullanılır ve dağıtılmaz.", "The Windows SDK, DirectX, Direct2D, DirectComposition, ETW and the Segoe fonts are part of the operating system; they are used through their public APIs and are not redistributed.", "Windows SDK, DirectX, Direct2D, DirectComposition, ETW und die Segoe-Schriften sind Teil des Betriebssystems; sie werden über ihre öffentlichen APIs genutzt und nicht weitergegeben."),
 ("About_Ship_Compiled", "Pakete derlenmiş", "Compiled in", "Einkompiliert"),
 ("About_Ship_BuildOnly", "Yalnızca derleme zamanı", "Build time only", "Nur zur Build-Zeit"),
@@ -383,13 +412,13 @@ S = [
 ("Upd_Later", "Daha sonra", "Later", "Später"),
 ("Upd_Idle", "Yüklü sürüm: v{0}.", "Installed version: v{0}.", "Installierte Version: v{0}."),
 ("Upd_Checking", "Yeni sürüm denetleniyor…", "Checking for a new version…", "Suche nach neuer Version…"),
-("Upd_UpToDate", "Zelora Tuner güncel (v{0}).", "Zelora Tuner is up to date (v{0}).", "Zelora Tuner ist aktuell (v{0})."),
+("Upd_UpToDate", "Zelora Pulse güncel (v{0}).", "Zelora Pulse is up to date (v{0}).", "Zelora Pulse ist aktuell (v{0})."),
 ("Upd_Available", "Yeni sürüm hazır: v{0} (yüklü: v{1}).", "A new version is available: v{0} (installed: v{1}).", "Neue Version verfügbar: v{0} (installiert: v{1})."),
 ("Upd_FolderMode", "Bu kurulum klasör paketinden çalışıyor; Güncelle indirme sayfasını açar.", "This copy runs from the folder package; Update opens the download page.", "Diese Kopie läuft aus dem Ordnerpaket; Aktualisieren öffnet die Download-Seite."),
-("Upd_Banner", "Zelora Tuner v{0} yayımlandı. Şimdi güncellemek ister misiniz?", "Zelora Tuner v{0} is out. Update now?", "Zelora Tuner v{0} ist erschienen. Jetzt aktualisieren?"),
+("Upd_Banner", "Zelora Pulse v{0} yayımlandı. Şimdi güncellemek ister misiniz?", "Zelora Pulse v{0} is out. Update now?", "Zelora Pulse v{0} ist erschienen. Jetzt aktualisieren?"),
 ("Upd_Downloading", "İndiriliyor… %{0}", "Downloading… {0}%", "Wird heruntergeladen… {0} %"),
 ("Upd_Installing", "Kuruluyor; uygulama yeniden başlatılacak…", "Installing; the app will restart…", "Wird installiert; die App startet neu…"),
-("Upd_Updated", "Zelora Tuner v{0} sürümüne güncellendi.", "Zelora Tuner was updated to v{0}.", "Zelora Tuner wurde auf v{0} aktualisiert."),
+("Upd_Updated", "Zelora Pulse v{0} sürümüne güncellendi.", "Zelora Pulse was updated to v{0}.", "Zelora Pulse wurde auf v{0} aktualisiert."),
 ("Upd_Failed", "Güncelleme yapılamadı: {0}", "The update failed: {0}", "Aktualisierung fehlgeschlagen: {0}"),
 ("Upd_CheckFailed", "Yeni sürüm denetlenemedi: {0}", "Could not check for updates: {0}", "Update-Prüfung fehlgeschlagen: {0}"),
 ("Upd_NotWritable", "Uygulamanın klasörüne yazılamıyor ({0}). Exe'yi masaüstü gibi yazılabilir bir klasöre taşıyın.", "The app's folder is not writable ({0}). Move the exe to a writable folder such as the desktop.", "Der Ordner der App ist nicht beschreibbar ({0}). Verschieben Sie die EXE in einen beschreibbaren Ordner, z. B. den Desktop."),
@@ -452,7 +481,7 @@ keys = [s[0] for s in S]
 assert len(keys) == len(set(keys)), "duplicate keys"
 
 HEADER = '''<?xml version="1.0" encoding="utf-8"?>
-<!-- Zelora Tuner UI strings ({lang}). Keys are shared by every UI module; keep all three files in sync. -->
+<!-- Zelora Pulse UI strings ({lang}). Keys are shared by every UI module; keep all three files in sync. -->
 <root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />

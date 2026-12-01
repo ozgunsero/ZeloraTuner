@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ZeloraPulse.Localization</RootNamespace>
+  </PropertyGroup>
+</Project>

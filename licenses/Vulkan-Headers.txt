@@ -19,4 +19,4 @@ Full license text of these licenses is available at:
 
 ---
 
-Zelora Tuner uses these headers under Apache-2.0. The full Apache-2.0 text is in the LICENSE file at the root of this distribution.
+Zelora Pulse uses these headers under Apache-2.0. The full Apache-2.0 text is in the LICENSE file at the root of this distribution.

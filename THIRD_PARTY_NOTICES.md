@@ -1,13 +1,13 @@
 # Third-Party Notices
 
-Zelora Tuner is licensed under the [Apache License 2.0](LICENSE). It incorporates or depends on the
+Zelora Pulse is licensed under the [Apache License 2.0](LICENSE). It incorporates or depends on the
 components listed below. Each is distributed under its own license, reproduced in full here and in
 the [`licenses/`](licenses) folder.
 
 | Component | Version | License | Used by | Shipped |
 |---|---|---|---|---|
-| [Dear ImGui](https://github.com/ocornut/imgui) | 1.91.9 | MIT | RenderHook (in-game overlay) | Compiled into `ZeloraTuner.RenderHook.dll` |
-| [stb_rect_pack / stb_textedit / stb_truetype](https://github.com/nothings/stb) (Dear ImGui copies) | 1.01 / 1.14 / 1.26 | MIT or Public Domain | RenderHook (font atlas) | Compiled into `ZeloraTuner.RenderHook.dll` |
+| [Dear ImGui](https://github.com/ocornut/imgui) | 1.91.9 | MIT | RenderHook (in-game overlay) | Compiled into `ZeloraPulse.RenderHook.dll` |
+| [stb_rect_pack / stb_textedit / stb_truetype](https://github.com/nothings/stb) (Dear ImGui copies) | 1.01 / 1.14 / 1.26 | MIT or Public Domain | RenderHook (font atlas) | Compiled into `ZeloraPulse.RenderHook.dll` |
 | [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers) | 1.4.309 | Apache-2.0 (or MIT) | RenderHook (Vulkan layer) | Headers only, used at build time |
 | [.NET runtime](https://github.com/dotnet/runtime) / WPF | 10.0 | MIT | DesktopHub, Companion | Not bundled; installed separately |
 
@@ -106,7 +106,7 @@ Full license text of these licenses is available at:
 
 ---
 
-Zelora Tuner uses these headers under Apache-2.0. The full Apache-2.0 text is in the LICENSE file at the root of this distribution.
+Zelora Pulse uses these headers under Apache-2.0. The full Apache-2.0 text is in the LICENSE file at the root of this distribution.
 ```
 
 ## .NET runtime

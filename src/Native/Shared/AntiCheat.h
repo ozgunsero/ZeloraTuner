@@ -1,5 +1,5 @@
 // =====================================================================================
-//  Zelora Tuner - anti-cheat safety checks for the in-game overlay (mode B)
+//  Zelora Pulse - anti-cheat safety checks for the in-game overlay (mode B)
 //
 //  Policy: Zelora never tries to hide from, bypass or coexist covertly with anti-cheat
 //  software. If a game ships or loads an anti-cheat component, the in-game render hook is
@@ -21,7 +21,7 @@
 namespace zelora::anticheat {
 
 // Executables of games with kernel / online anti-cheat (lower-case). The hub has the same list
-// (ZeloraTuner.Core.InGame.HookPolicy) and lets the user add more.
+// (ZeloraPulse.Core.InGame.HookPolicy) and lets the user add more.
 inline constexpr std::array<std::wstring_view, 34> kBlockedExecutables = {
     L"valorant-win64-shipping.exe", L"valorant.exe",          L"leagueoflegends.exe",      L"league of legends.exe",
     L"cs2.exe",                     L"csgo.exe",              L"dota2.exe",                L"r5apex.exe",

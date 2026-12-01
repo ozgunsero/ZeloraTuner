@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ZeloraPulse.DesktopHub</RootNamespace>
+    <AssemblyName>ZeloraPulse.DesktopHub</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\..\assets\brand\zelora-pulse.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WPF0001: Fluent ThemeMode is flagged experimental; it is the supported Windows 11 look for WPF. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraPulse.Telemetry.Client\ZeloraPulse.Telemetry.Client.csproj" />
+    <ProjectReference Include="..\ZeloraPulse.Core\ZeloraPulse.Core.csproj" />
+    <ProjectReference Include="..\ZeloraPulse.Companion\ZeloraPulse.Companion.csproj" />
+    <ProjectReference Include="..\ZeloraPulse.Localization\ZeloraPulse.Localization.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="..\..\..\assets\brand\zelora-pulse.ico" Link="Assets\zelora-pulse.ico" />
+    <!-- Theme card screenshots (tools/capture_themes.ps1) -->
+    <Resource Include="Assets\Themes\*.png" />
+  </ItemGroup>
+  <!--
+    Single-file build (tools/make_release.ps1 passes -p:ZeloraSingleFile=true): self-contained, compressed,
+    with the Release native binaries embedded as Payload/* resources that NativePayload extracts at runtime.
+  -->
+  <PropertyGroup Condition="'$(ZeloraSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <ZeloraNativeBin>$(MSBuildThisFileDirectory)..\..\..\bin\x64\Release\</ZeloraNativeBin>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ZeloraSingleFile)' == 'true'">
+    <EmbeddedResource Include="$(ZeloraNativeBin)ZeloraPulse.TelemetryHost.exe;$(ZeloraNativeBin)ZeloraPulse.TelemetryConsole.exe;$(ZeloraNativeBin)ZeloraPulse.Overlay.exe;$(ZeloraNativeBin)ZeloraPulse.Injector.exe;$(ZeloraNativeBin)ZeloraPulse.RenderHook.dll;$(ZeloraNativeBin)ZeloraPulse.VulkanLayer.json"
+                      LogicalName="Payload/%(Filename)%(Extension)" Link="Payload\%(Filename)%(Extension)" />
+    <!-- LICENSE and licenses/*.txt are already embedded as Licenses.*; NativePayload extracts those too. -->
+    <EmbeddedResource Include="..\..\..\NOTICE;..\..\..\THIRD_PARTY_NOTICES.md" LogicalName="Payload/%(Filename)%(Extension)" Link="Payload\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- License texts: embedded for the About page and copied next to the executable for distribution. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\LICENSE" LogicalName="Licenses.LICENSE" Link="Licenses\LICENSE" />
+    <EmbeddedResource Include="..\..\..\licenses\*.txt" LogicalName="Licenses.%(Filename)%(Extension)" Link="Licenses\%(Filename)%(Extension)" />
+    <None Include="..\..\..\LICENSE;..\..\..\NOTICE;..\..\..\THIRD_PARTY_NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>

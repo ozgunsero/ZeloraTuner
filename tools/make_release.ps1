@@ -1,15 +1,16 @@
 <#
 .SYNOPSIS
-    Builds Zelora Tuner (Release | x64) and packages the distributable into <repo>\release.
+    Builds Zelora Pulse (Release | x64) and packages the distributable into <repo>\release.
 
 .DESCRIPTION
     Output (outside src/, ignored by git):
-      release\ZeloraTuner-<version>-win-x64\            ready-to-run folder
-      release\ZeloraTuner-<version>-win-x64.zip         the same folder zipped
-      release\ZeloraTuner-<version>-win-x64.exe         single-file build: self-contained (no .NET install
+      release\ZeloraPulse-<version>-win-x64\            ready-to-run folder
+      release\ZeloraPulse-<version>-win-x64.zip         the same folder zipped
+      release\ZeloraPulse-<version>-win-x64.exe         single-file build: self-contained (no .NET install
                                                        needed), native tools embedded and extracted to
-                                                       %LOCALAPPDATA%\ZeloraTuner\bin on first start
-      release\ZeloraTuner-<version>-win-x64-symbols.zip PDBs for crash analysis
+                                                       %LOCALAPPDATA%\ZeloraPulse\bin on first start
+      release\ZeloraPulse-<version>-win-x64-symbols.zip PDBs for crash analysis
+      release\ZeloraTuner-<ver>-win-x64.exe             same exe under the pre-0.7 name (updater of old installs)
       release\SHA256SUMS.txt                            checksums of the published files
     Test executables, import libraries and PDBs are not part of the main package.
 
@@ -27,9 +28,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $bin = Join-Path $root 'bin\x64\Release'
 
-[xml]$props = Get-Content (Join-Path $root 'build\ZeloraTuner.Managed.props')
+[xml]$props = Get-Content (Join-Path $root 'build\ZeloraPulse.Managed.props')
 $version = ($props.Project.PropertyGroup | Where-Object { $_.Version } | Select-Object -First 1).Version
-$name = "ZeloraTuner-$version-win-x64"
+$name = "ZeloraPulse-$version-win-x64"
 $releaseDir = Join-Path $root 'release'
 $stage = Join-Path $releaseDir $name
 
@@ -38,27 +39,27 @@ if (-not $SkipBuild) {
     $msbuild = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\amd64\MSBuild.exe' | Select-Object -First 1
     if (-not $msbuild) { throw 'MSBuild was not found (Visual Studio with the C++ workload is required).' }
     $projects = @(
-        'src\Native\ZeloraTuner.TelemetryHost\ZeloraTuner.TelemetryHost.vcxproj',
-        'src\Native\ZeloraTuner.TelemetryConsole\ZeloraTuner.TelemetryConsole.vcxproj',
-        'src\Native\ZeloraTuner.Overlay\ZeloraTuner.Overlay.vcxproj',
-        'src\Native\ZeloraTuner.RenderHook\ZeloraTuner.RenderHook.vcxproj',
-        'src\Native\ZeloraTuner.Injector\ZeloraTuner.Injector.vcxproj'
+        'src\Native\ZeloraPulse.TelemetryHost\ZeloraPulse.TelemetryHost.vcxproj',
+        'src\Native\ZeloraPulse.TelemetryConsole\ZeloraPulse.TelemetryConsole.vcxproj',
+        'src\Native\ZeloraPulse.Overlay\ZeloraPulse.Overlay.vcxproj',
+        'src\Native\ZeloraPulse.RenderHook\ZeloraPulse.RenderHook.vcxproj',
+        'src\Native\ZeloraPulse.Injector\ZeloraPulse.Injector.vcxproj'
     )
     foreach ($project in $projects) {
         Write-Host "Building $project"
         & $msbuild (Join-Path $root $project) /p:Configuration=Release /p:Platform=x64 /m /nologo /v:minimal /restore
         if ($LASTEXITCODE -ne 0) { throw "Build failed: $project" }
     }
-    Write-Host 'Building ZeloraTuner.DesktopHub'
-    & dotnet build (Join-Path $root 'src\Managed\ZeloraTuner.DesktopHub\ZeloraTuner.DesktopHub.csproj') -c Release -p:Platform=x64 -nologo -v:minimal
-    if ($LASTEXITCODE -ne 0) { throw 'Build failed: ZeloraTuner.DesktopHub' }
+    Write-Host 'Building ZeloraPulse.DesktopHub'
+    & dotnet build (Join-Path $root 'src\Managed\ZeloraPulse.DesktopHub\ZeloraPulse.DesktopHub.csproj') -c Release -p:Platform=x64 -nologo -v:minimal
+    if ($LASTEXITCODE -ne 0) { throw 'Build failed: ZeloraPulse.DesktopHub' }
 }
 
 $files = @(
-    'ZeloraTuner.DesktopHub.exe', 'ZeloraTuner.DesktopHub.dll', 'ZeloraTuner.DesktopHub.deps.json', 'ZeloraTuner.DesktopHub.runtimeconfig.json',
-    'ZeloraTuner.Core.dll', 'ZeloraTuner.Telemetry.Client.dll', 'ZeloraTuner.Localization.dll', 'ZeloraTuner.Companion.dll',
-    'ZeloraTuner.TelemetryHost.exe', 'ZeloraTuner.TelemetryConsole.exe', 'ZeloraTuner.Overlay.exe',
-    'ZeloraTuner.RenderHook.dll', 'ZeloraTuner.VulkanLayer.json', 'ZeloraTuner.Injector.exe',
+    'ZeloraPulse.DesktopHub.exe', 'ZeloraPulse.DesktopHub.dll', 'ZeloraPulse.DesktopHub.deps.json', 'ZeloraPulse.DesktopHub.runtimeconfig.json',
+    'ZeloraPulse.Core.dll', 'ZeloraPulse.Telemetry.Client.dll', 'ZeloraPulse.Localization.dll', 'ZeloraPulse.Companion.dll',
+    'ZeloraPulse.TelemetryHost.exe', 'ZeloraPulse.TelemetryConsole.exe', 'ZeloraPulse.Overlay.exe',
+    'ZeloraPulse.RenderHook.dll', 'ZeloraPulse.VulkanLayer.json', 'ZeloraPulse.Injector.exe',
     'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md'
 )
 $folders = @('tr', 'de', 'licenses')
@@ -92,11 +93,11 @@ Compress-Archive -Path (Join-Path $symbolsStage '*') -DestinationPath $symbolsZi
 Remove-Item $symbolsStage -Recurse -Force
 
 # --- Single-file exe ---------------------------------------------------------
-Write-Host 'Publishing single-file ZeloraTuner.DesktopHub'
+Write-Host 'Publishing single-file ZeloraPulse.DesktopHub'
 $singleRoot = Join-Path $root 'obj\singlefile'
 if (Test-Path $singleRoot) { Remove-Item $singleRoot -Recurse -Force }
 $publishArgs = @(
-    'publish', (Join-Path $root 'src\Managed\ZeloraTuner.DesktopHub\ZeloraTuner.DesktopHub.csproj'),
+    'publish', (Join-Path $root 'src\Managed\ZeloraPulse.DesktopHub\ZeloraPulse.DesktopHub.csproj'),
     '-c', 'Release', '-p:Platform=x64', '-p:ZeloraSingleFile=true',
     "-p:OutputPath=$singleRoot\bin\", '-p:IntermediateOutputPath=obj\singlefile\',
     '-o', (Join-Path $singleRoot 'publish'), '-nologo', '-v:minimal'
@@ -105,9 +106,14 @@ if (-not $OnlineRestore) { $publishArgs += @('--source', (Join-Path $env:USERPRO
 & dotnet @publishArgs
 if ($LASTEXITCODE -ne 0) { throw 'Single-file publish failed (use -OnlineRestore if the runtime packs are not cached).' }
 $singleExe = Join-Path $releaseDir "$name.exe"
-Copy-Item (Join-Path $singleRoot 'publish\ZeloraTuner.DesktopHub.exe') $singleExe
+Copy-Item (Join-Path $singleRoot 'publish\ZeloraPulse.DesktopHub.exe') $singleExe
 
-$sums = foreach ($archive in @($zip, $singleExe, $symbolsZip)) {
+# Installs of "Zelora Tuner" (<= 0.6.0) look for ZeloraTuner-<version>-win-x64.exe in the latest release:
+# publish the same file under that name too, so their in-app updater finds Zelora Pulse and switches over.
+$legacyExe = Join-Path $releaseDir (($name -replace '^ZeloraPulse-', 'ZeloraTuner-') + '.exe')
+Copy-Item $singleExe $legacyExe
+
+$sums = foreach ($archive in @($zip, $singleExe, $legacyExe, $symbolsZip)) {
     '{0}  {1}' -f (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant(), (Split-Path -Leaf $archive)
 }
 Set-Content -Path (Join-Path $releaseDir 'SHA256SUMS.txt') -Value $sums -Encoding ascii

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ZeloraPulse.ManagedTests</RootNamespace>
+    <AssemblyName>ZeloraPulse.ManagedTests</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Managed\ZeloraPulse.Telemetry.Client\ZeloraPulse.Telemetry.Client.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraPulse.Core\ZeloraPulse.Core.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraPulse.Companion\ZeloraPulse.Companion.csproj" />
+    <ProjectReference Include="..\..\src\Managed\ZeloraPulse.Localization\ZeloraPulse.Localization.csproj" />
+  </ItemGroup>
+</Project>

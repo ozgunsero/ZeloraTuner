@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ZeloraPulse.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraPulse.Telemetry.Client\ZeloraPulse.Telemetry.Client.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zelora Pulse UI strings (Turkish). Keys are shared by every UI module; keep all three files in sync. -->
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Title" xml:space="preserve">
+    <value>Zelora Pulse</value>
+  </data>
+  <data name="App_Subtitle" xml:space="preserve">
+    <value>Performans ve FPS</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Pano</value>
+  </data>
+  <data name="Nav_LayoutEditor" xml:space="preserve">
+    <value>Düzen Tasarımcısı</value>
+  </data>
+  <data name="Nav_Profiles" xml:space="preserve">
+    <value>Oyun Profilleri</value>
+  </data>
+  <data name="Nav_Alerts" xml:space="preserve">
+    <value>Uyarı Kuralları</value>
+  </data>
+  <data name="Nav_Hotkeys" xml:space="preserve">
+    <value>Kısayollar</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Conn_Connected" xml:space="preserve">
+    <value>Motor bağlı</value>
+  </data>
+  <data name="Conn_Stale" xml:space="preserve">
+    <value>Motor yanıt vermiyor</value>
+  </data>
+  <data name="Conn_Disconnected" xml:space="preserve">
+    <value>Motor çalışmıyor</value>
+  </data>
+  <data name="Conn_StartEngine" xml:space="preserve">
+    <value>Motoru başlat (Yönetici)</value>
+  </data>
+  <data name="Conn_EngineNotFound" xml:space="preserve">
+    <value>ZeloraPulse.TelemetryHost.exe bulunamadı. Yolunu Ayarlar'dan belirtin.</value>
+  </data>
+  <data name="Conn_EngineStartCancelled" xml:space="preserve">
+    <value>Motor başlatma iptal edildi.</value>
+  </data>
+  <data name="Conn_EngineStarting" xml:space="preserve">
+    <value>Motor başlatılıyor…</value>
+  </data>
+  <data name="Conn_EtwMissing" xml:space="preserve">
+    <value>Kare analizi kapalı: motoru yönetici olarak çalıştırın.</value>
+  </data>
+  <data name="Dash_Target" xml:space="preserve">
+    <value>Hedef</value>
+  </data>
+  <data name="Dash_NoTarget" xml:space="preserve">
+    <value>Kare üreten oyun yok</value>
+  </data>
+  <data name="Dash_Foreground" xml:space="preserve">
+    <value>ön planda</value>
+  </data>
+  <data name="Dash_Background" xml:space="preserve">
+    <value>arka planda</value>
+  </data>
+  <data name="Dash_ActiveProfile" xml:space="preserve">
+    <value>Aktif profil</value>
+  </data>
+  <data name="Dash_OverlayHidden" xml:space="preserve">
+    <value>Overlay gizli</value>
+  </data>
+  <data name="Dash_OverlayVisible" xml:space="preserve">
+    <value>Overlay görünür</value>
+  </data>
+  <data name="Dash_DemoData" xml:space="preserve">
+    <value>Örnek veri gösteriliyor (motor bağlı değil)</value>
+  </data>
+  <data name="Dash_Cores" xml:space="preserve">
+    <value>Çekirdekler</value>
+  </data>
+  <data name="Card_Frames" xml:space="preserve">
+    <value>Kare Analizi</value>
+  </data>
+  <data name="Card_Cpu" xml:space="preserve">
+    <value>İşlemci</value>
+  </data>
+  <data name="Card_Gpu" xml:space="preserve">
+    <value>Ekran Kartı</value>
+  </data>
+  <data name="Card_Memory" xml:space="preserve">
+    <value>Bellek</value>
+  </data>
+  <data name="Card_Disk" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Card_Network" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="Card_Bottleneck" xml:space="preserve">
+    <value>Darboğaz</value>
+  </data>
+  <data name="Card_OverlayPreview" xml:space="preserve">
+    <value>Overlay Önizleme</value>
+  </data>
+  <data name="Card_ActiveAlerts" xml:space="preserve">
+    <value>Aktif Uyarılar</value>
+  </data>
+  <data name="Bottleneck_NoData" xml:space="preserve">
+    <value>Veri yok</value>
+  </data>
+  <data name="Bottleneck_Gpu" xml:space="preserve">
+    <value>GPU sınırlı</value>
+  </data>
+  <data name="Bottleneck_Cpu" xml:space="preserve">
+    <value>CPU sınırlı</value>
+  </data>
+  <data name="Bottleneck_FrameLimited" xml:space="preserve">
+    <value>FPS sınırı / V-Sync</value>
+  </data>
+  <data name="Bottleneck_Balanced" xml:space="preserve">
+    <value>Dengeli</value>
+  </data>
+  <data name="Bottleneck_Details" xml:space="preserve">
+    <value>GPU {0} · CPU çekirdek {1}</value>
+  </data>
+  <data name="Editor_Layouts" xml:space="preserve">
+    <value>Düzenler</value>
+  </data>
+  <data name="Editor_NewLayout" xml:space="preserve">
+    <value>Yeni düzen</value>
+  </data>
+  <data name="Editor_DuplicateLayout" xml:space="preserve">
+    <value>Düzeni kopyala</value>
+  </data>
+  <data name="Editor_DeleteLayout" xml:space="preserve">
+    <value>Düzeni sil</value>
+  </data>
+  <data name="Editor_Import" xml:space="preserve">
+    <value>İçe aktar</value>
+  </data>
+  <data name="Editor_Export" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="Editor_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>Yinele</value>
+  </data>
+  <data name="Editor_AddWidget" xml:space="preserve">
+    <value>Widget ekle</value>
+  </data>
+  <data name="Editor_Properties" xml:space="preserve">
+    <value>Özellikler</value>
+  </data>
+  <data name="Editor_Canvas" xml:space="preserve">
+    <value>Tuval ve Tema</value>
+  </data>
+  <data name="Editor_NoSelection" xml:space="preserve">
+    <value>Düzenlemek için tuvalde bir widget seçin.</value>
+  </data>
+  <data name="Editor_Saved" xml:space="preserve">
+    <value>Kaydedildi</value>
+  </data>
+  <data name="Editor_Unsaved" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler</value>
+  </data>
+  <data name="Editor_ShowGrid" xml:space="preserve">
+    <value>Izgara</value>
+  </data>
+  <data name="Editor_DeleteWidget" xml:space="preserve">
+    <value>Widget'ı sil</value>
+  </data>
+  <data name="Editor_DuplicateWidget" xml:space="preserve">
+    <value>Çoğalt</value>
+  </data>
+  <data name="Editor_BringFront" xml:space="preserve">
+    <value>Öne getir</value>
+  </data>
+  <data name="Editor_Hint" xml:space="preserve">
+    <value>Sürükle: taşı · Sağ alt köşe: boyutlandır · Oklar: kaydır (Shift = 1 px) · Del: sil · Ctrl+Z/Y</value>
+  </data>
+  <data name="Editor_LayoutJsonFilter" xml:space="preserve">
+    <value>Zelora düzeni (*.json)|*.json</value>
+  </data>
+  <data name="Widget_Text" xml:space="preserve">
+    <value>Metin satırı</value>
+  </data>
+  <data name="Widget_ProgressBar" xml:space="preserve">
+    <value>İlerleme çubuğu</value>
+  </data>
+  <data name="Widget_Sparkline" xml:space="preserve">
+    <value>Dalga grafiği</value>
+  </data>
+  <data name="Widget_FrameTimeGraph" xml:space="preserve">
+    <value>Kare süresi çizelgesi</value>
+  </data>
+  <data name="Widget_Bottleneck" xml:space="preserve">
+    <value>Darboğaz göstergesi</value>
+  </data>
+  <data name="Prop_Name" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="Prop_Position" xml:space="preserve">
+    <value>Konum (X, Y)</value>
+  </data>
+  <data name="Prop_Size" xml:space="preserve">
+    <value>Boyut (G, Y)</value>
+  </data>
+  <data name="Prop_Metric" xml:space="preserve">
+    <value>Metrik</value>
+  </data>
+  <data name="Prop_Label" xml:space="preserve">
+    <value>Etiket (boş = otomatik)</value>
+  </data>
+  <data name="Prop_ShowLabel" xml:space="preserve">
+    <value>Etiketi göster</value>
+  </data>
+  <data name="Prop_FontSize" xml:space="preserve">
+    <value>Yazı boyutu</value>
+  </data>
+  <data name="Prop_Color" xml:space="preserve">
+    <value>Renk (#RRGGBB, boş = tema)</value>
+  </data>
+  <data name="Prop_Format" xml:space="preserve">
+    <value>Sayı biçimi (örn. 0.0)</value>
+  </data>
+  <data name="Prop_ShowUnit" xml:space="preserve">
+    <value>Birimi göster</value>
+  </data>
+  <data name="Prop_Align" xml:space="preserve">
+    <value>Hizalama</value>
+  </data>
+  <data name="Prop_Range" xml:space="preserve">
+    <value>Aralık (min, maks)</value>
+  </data>
+  <data name="Prop_RangeAuto" xml:space="preserve">
+    <value>Aralık (boş = otomatik)</value>
+  </data>
+  <data name="Prop_ShowValue" xml:space="preserve">
+    <value>Değeri göster</value>
+  </data>
+  <data name="Prop_HistorySeconds" xml:space="preserve">
+    <value>Geçmiş (saniye)</value>
+  </data>
+  <data name="Prop_Fill" xml:space="preserve">
+    <value>Alanı doldur</value>
+  </data>
+  <data name="Prop_HistoryFrames" xml:space="preserve">
+    <value>Geçmiş (kare)</value>
+  </data>
+  <data name="Prop_MaxMs" xml:space="preserve">
+    <value>Üst sınır ms (0 = otomatik)</value>
+  </data>
+  <data name="Prop_ShowStutters" xml:space="preserve">
+    <value>Takılmaları işaretle</value>
+  </data>
+  <data name="Prop_ShowReferenceLines" xml:space="preserve">
+    <value>60/30 FPS çizgileri</value>
+  </data>
+  <data name="Prop_ShowDetails" xml:space="preserve">
+    <value>Ayrıntıları göster</value>
+  </data>
+  <data name="Prop_Visible" xml:space="preserve">
+    <value>Görünür</value>
+  </data>
+  <data name="Prop_CanvasSize" xml:space="preserve">
+    <value>Tuval boyutu</value>
+  </data>
+  <data name="Prop_GridSize" xml:space="preserve">
+    <value>Izgara aralığı</value>
+  </data>
+  <data name="Prop_Anchor" xml:space="preserve">
+    <value>Ekran konumu</value>
+  </data>
+  <data name="Prop_Offset" xml:space="preserve">
+    <value>Kenar boşluğu (X, Y)</value>
+  </data>
+  <data name="Prop_Opacity" xml:space="preserve">
+    <value>Opaklık</value>
+  </data>
+  <data name="Prop_Scale" xml:space="preserve">
+    <value>Ölçek</value>
+  </data>
+  <data name="Prop_RefreshHz" xml:space="preserve">
+    <value>Yenileme Hz (0 = monitör)</value>
+  </data>
+  <data name="Prop_Background" xml:space="preserve">
+    <value>Arka plan</value>
+  </data>
+  <data name="Prop_ShowBackground" xml:space="preserve">
+    <value>Arka plan paneli</value>
+  </data>
+  <data name="Prop_Accent" xml:space="preserve">
+    <value>Vurgu rengi</value>
+  </data>
+  <data name="Prop_TextColor" xml:space="preserve">
+    <value>Metin rengi</value>
+  </data>
+  <data name="Prop_CornerRadius" xml:space="preserve">
+    <value>Köşe yarıçapı</value>
+  </data>
+  <data name="Prop_FontFamily" xml:space="preserve">
+    <value>Yazı tipi</value>
+  </data>
+  <data name="Anchor_TopLeft" xml:space="preserve">
+    <value>Sol üst</value>
+  </data>
+  <data name="Anchor_TopCenter" xml:space="preserve">
+    <value>Üst orta</value>
+  </data>
+  <data name="Anchor_TopRight" xml:space="preserve">
+    <value>Sağ üst</value>
+  </data>
+  <data name="Anchor_CenterLeft" xml:space="preserve">
+    <value>Sol orta</value>
+  </data>
+  <data name="Anchor_Center" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="Anchor_CenterRight" xml:space="preserve">
+    <value>Sağ orta</value>
+  </data>
+  <data name="Anchor_BottomLeft" xml:space="preserve">
+    <value>Sol alt</value>
+  </data>
+  <data name="Anchor_BottomCenter" xml:space="preserve">
+    <value>Alt orta</value>
+  </data>
+  <data name="Anchor_BottomRight" xml:space="preserve">
+    <value>Sağ alt</value>
+  </data>
+  <data name="Align_Left" xml:space="preserve">
+    <value>Sola</value>
+  </data>
+  <data name="Align_Center" xml:space="preserve">
+    <value>Ortaya</value>
+  </data>
+  <data name="Align_Right" xml:space="preserve">
+    <value>Sağa</value>
+  </data>
+  <data name="Prof_Add" xml:space="preserve">
+    <value>Profil ekle</value>
+  </data>
+  <data name="Prof_AddCurrent" xml:space="preserve">
+    <value>Şu anki oyunu ekle</value>
+  </data>
+  <data name="Prof_Delete" xml:space="preserve">
+    <value>Profili sil</value>
+  </data>
+  <data name="Prof_Name" xml:space="preserve">
+    <value>Profil adı</value>
+  </data>
+  <data name="Prof_Processes" xml:space="preserve">
+    <value>Süreç adları (virgülle ayırın, örn. cs2.exe)</value>
+  </data>
+  <data name="Prof_Layout" xml:space="preserve">
+    <value>Overlay düzeni</value>
+  </data>
+  <data name="Prof_OverlayEnabled" xml:space="preserve">
+    <value>Bu profilde overlay açık</value>
+  </data>
+  <data name="Prof_Default" xml:space="preserve">
+    <value>Varsayılan profil (eşleşme yoksa)</value>
+  </data>
+  <data name="Prof_Activate" xml:space="preserve">
+    <value>Şimdi etkinleştir</value>
+  </data>
+  <data name="Prof_Active" xml:space="preserve">
+    <value>AKTİF</value>
+  </data>
+  <data name="Prof_AutoSwitch" xml:space="preserve">
+    <value>Oyuna göre profili otomatik değiştir</value>
+  </data>
+  <data name="Prof_NewName" xml:space="preserve">
+    <value>Yeni profil</value>
+  </data>
+  <data name="Prof_Hint" xml:space="preserve">
+    <value>Kare analizi hedefi bir profilin süreç adıyla eşleştiğinde o profil ve düzeni etkinleşir.</value>
+  </data>
+  <data name="Alert_Add" xml:space="preserve">
+    <value>Kural ekle</value>
+  </data>
+  <data name="Alert_Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="Alert_Enabled" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Alert_Metric" xml:space="preserve">
+    <value>Metrik</value>
+  </data>
+  <data name="Alert_Op" xml:space="preserve">
+    <value>Koşul</value>
+  </data>
+  <data name="Alert_Threshold" xml:space="preserve">
+    <value>Eşik</value>
+  </data>
+  <data name="Alert_Hysteresis" xml:space="preserve">
+    <value>Histerezis</value>
+  </data>
+  <data name="Alert_Duration" xml:space="preserve">
+    <value>Süre (ms)</value>
+  </data>
+  <data name="Alert_Severity" xml:space="preserve">
+    <value>Önem</value>
+  </data>
+  <data name="Alert_Sound" xml:space="preserve">
+    <value>Ses</value>
+  </data>
+  <data name="Alert_Visual" xml:space="preserve">
+    <value>Görsel</value>
+  </data>
+  <data name="Alert_TestSound" xml:space="preserve">
+    <value>Sesi dene</value>
+  </data>
+  <data name="Alert_None" xml:space="preserve">
+    <value>Aktif uyarı yok</value>
+  </data>
+  <data name="Alert_Raised" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Alert_Cleared" xml:space="preserve">
+    <value>Normale döndü: {0}</value>
+  </data>
+  <data name="Alert_Muted" xml:space="preserve">
+    <value>Uyarı sesleri kapatıldı</value>
+  </data>
+  <data name="Alert_Unmuted" xml:space="preserve">
+    <value>Uyarı sesleri açıldı</value>
+  </data>
+  <data name="Alert_Hint" xml:space="preserve">
+    <value>Koşul belirtilen süre boyunca sağlanınca uyarı tetiklenir; değer eşiğin histerezis kadar gerisine dönünce temizlenir. Uyarılı metrikler overlay'de turuncu/kırmızı görünür.</value>
+  </data>
+  <data name="Severity_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Severity_Warning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="Severity_Critical" xml:space="preserve">
+    <value>Kritik</value>
+  </data>
+  <data name="Hotkey_Action" xml:space="preserve">
+    <value>Eylem</value>
+  </data>
+  <data name="Hotkey_Gesture" xml:space="preserve">
+    <value>Kısayol</value>
+  </data>
+  <data name="Hotkey_Status" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Hotkey_Registered" xml:space="preserve">
+    <value>Kayıtlı</value>
+  </data>
+  <data name="Hotkey_Conflict" xml:space="preserve">
+    <value>Başka uygulama kullanıyor</value>
+  </data>
+  <data name="Hotkey_Invalid" xml:space="preserve">
+    <value>Geçersiz (değiştirici tuş gerekli)</value>
+  </data>
+  <data name="Hotkey_Unassigned" xml:space="preserve">
+    <value>Atanmamış</value>
+  </data>
+  <data name="Hotkey_Duplicate" xml:space="preserve">
+    <value>Başka eylemde kullanılıyor</value>
+  </data>
+  <data name="Hotkey_Hint" xml:space="preserve">
+    <value>Kutuya tıklayın ve tuş kombinasyonuna basın (Ctrl/Alt/Shift/Win + tuş). Silmek için Backspace. Kısayollar oyun içindeyken de çalışır.</value>
+  </data>
+  <data name="Hotkey_Reset" xml:space="preserve">
+    <value>Varsayılanlara dön</value>
+  </data>
+  <data name="Hotkey_Recording" xml:space="preserve">
+    <value>Tuşlara basın…</value>
+  </data>
+  <data name="Action_ToggleOverlay" xml:space="preserve">
+    <value>Overlay'i göster / gizle</value>
+  </data>
+  <data name="Action_NextProfile" xml:space="preserve">
+    <value>Sonraki profil</value>
+  </data>
+  <data name="Action_PreviousProfile" xml:space="preserve">
+    <value>Önceki profil</value>
+  </data>
+  <data name="Action_ShowHub" xml:space="preserve">
+    <value>Kontrol panelini öne getir</value>
+  </data>
+  <data name="Action_MuteAlerts" xml:space="preserve">
+    <value>Uyarı seslerini aç / kapat</value>
+  </data>
+  <data name="Set_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Set_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Set_PollInterval" xml:space="preserve">
+    <value>Telemetri yenileme aralığı (ms)</value>
+  </data>
+  <data name="Set_SoundAlerts" xml:space="preserve">
+    <value>Sesli uyarılar</value>
+  </data>
+  <data name="Set_VisualAlerts" xml:space="preserve">
+    <value>Görsel uyarılar (bildirim)</value>
+  </data>
+  <data name="Set_Engine" xml:space="preserve">
+    <value>Telemetri motoru</value>
+  </data>
+  <data name="Set_EnginePath" xml:space="preserve">
+    <value>Motor yolu (boş = uygulama klasörü)</value>
+  </data>
+  <data name="Set_PingHost" xml:space="preserve">
+    <value>Ping hedefi (motor başlatılırken)</value>
+  </data>
+  <data name="Set_Browse" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="Set_DataFolder" xml:space="preserve">
+    <value>Veri klasörü</value>
+  </data>
+  <data name="Set_OpenFolder" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="Set_About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="Set_Version" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="Set_IpcVersion" xml:space="preserve">
+    <value>IPC sözleşmesi</value>
+  </data>
+  <data name="Set_Sources" xml:space="preserve">
+    <value>Aktif veri kaynakları</value>
+  </data>
+  <data name="Set_DroppedFrames" xml:space="preserve">
+    <value>Kaçırılan kare kaydı</value>
+  </data>
+  <data name="Set_ExeFilter" xml:space="preserve">
+    <value>Uygulama (*.exe)|*.exe</value>
+  </data>
+  <data name="Toast_OverlayShown" xml:space="preserve">
+    <value>Overlay gösteriliyor</value>
+  </data>
+  <data name="Toast_OverlayHidden" xml:space="preserve">
+    <value>Overlay gizlendi</value>
+  </data>
+  <data name="Toast_ProfileActivated" xml:space="preserve">
+    <value>Profil: {0}</value>
+  </data>
+  <data name="Toast_LayoutSaved" xml:space="preserve">
+    <value>Düzen kaydedildi: {0}</value>
+  </data>
+  <data name="Msg_DeleteLayoutConfirm" xml:space="preserve">
+    <value>'{0}' düzeni silinsin mi? Bu düzeni kullanan profiller ilk düzene geçer.</value>
+  </data>
+  <data name="Msg_DeleteProfileConfirm" xml:space="preserve">
+    <value>'{0}' profili silinsin mi?</value>
+  </data>
+  <data name="Msg_LastLayout" xml:space="preserve">
+    <value>Son kalan düzen silinemez.</value>
+  </data>
+  <data name="Msg_LoadErrors" xml:space="preserve">
+    <value>Bazı ayar dosyaları okunamadı, varsayılanlar kullanıldı:</value>
+  </data>
+  <data name="Msg_ImportFailed" xml:space="preserve">
+    <value>Düzen içe aktarılamadı: {0}</value>
+  </data>
+  <data name="Msg_ConfirmTitle" xml:space="preserve">
+    <value>Onay</value>
+  </data>
+  <data name="Msg_UnsavedOnSwitch" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler kaydedilsin mi?</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>kopya</value>
+  </data>
+  <data name="Set_Overlay" xml:space="preserve">
+    <value>Harici overlay (mod A)</value>
+  </data>
+  <data name="Set_OverlayEnabled" xml:space="preserve">
+    <value>Overlay'i kontrol paneliyle birlikte çalıştır</value>
+  </data>
+  <data name="Set_OverlayFocusMode" xml:space="preserve">
+    <value>Ne zaman görünsün</value>
+  </data>
+  <data name="FocusMode_GameOnly" xml:space="preserve">
+    <value>Yalnızca oyun odaktayken</value>
+  </data>
+  <data name="FocusMode_Always" xml:space="preserve">
+    <value>Her zaman (masaüstü dahil)</value>
+  </data>
+  <data name="Set_OverlayHideFromCapture" xml:space="preserve">
+    <value>Ekran görüntüsü, kayıt ve yayında gizle</value>
+  </data>
+  <data name="Set_OverlayStatus" xml:space="preserve">
+    <value>Overlay durumu</value>
+  </data>
+  <data name="Set_OverlayRestart" xml:space="preserve">
+    <value>Overlay'i yeniden başlat</value>
+  </data>
+  <data name="Set_OverlayHint" xml:space="preserve">
+    <value>Harici overlay tıklamaları oyuna geçiren, odak çalmayan saydam bir penceredir ve yönetici izni gerektirmez. Kenarlıksız pencere ve pencere modundaki oyunlarda görünür; özel (exclusive) tam ekran oyunlarda görünmesi için oyunda kenarlıksız pencere modunu seçin.</value>
+  </data>
+  <data name="OverlayState_Off" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="OverlayState_NotFound" xml:space="preserve">
+    <value>{0} bulunamadı</value>
+  </data>
+  <data name="OverlayState_Crashed" xml:space="preserve">
+    <value>Overlay tekrar tekrar kapandı; ayrıntılar overlay.log dosyasında</value>
+  </data>
+  <data name="OverlayState_Starting" xml:space="preserve">
+    <value>Başlatılıyor…</value>
+  </data>
+  <data name="OverlayState_Visible" xml:space="preserve">
+    <value>Görünür</value>
+  </data>
+  <data name="OverlayState_Disabled" xml:space="preserve">
+    <value>Gizli (kısayol veya profil ayarı)</value>
+  </data>
+  <data name="OverlayState_WaitingForEngine" xml:space="preserve">
+    <value>Telemetri motoru bekleniyor</value>
+  </data>
+  <data name="OverlayState_WaitingForGame" xml:space="preserve">
+    <value>Oyun bekleniyor</value>
+  </data>
+  <data name="OverlayState_GameNotFocused" xml:space="preserve">
+    <value>Oyun arka planda: gizli</value>
+  </data>
+  <data name="OverlayState_GraphicsError" xml:space="preserve">
+    <value>Grafik aygıtı hatası; yeniden deneniyor</value>
+  </data>
+  <data name="OverlayState_Stopped" xml:space="preserve">
+    <value>Durdu</value>
+  </data>
+  <data name="OverlayState_ExclusiveFullscreen" xml:space="preserve">
+    <value>oyun özel tam ekranda, overlay görünmeyebilir (kenarlıksız pencere kullanın)</value>
+  </data>
+  <data name="OverlayState_Software" xml:space="preserve">
+    <value>yazılım çizimi</value>
+  </data>
+  <data name="OverlayState_InGameActive" xml:space="preserve">
+    <value>Oyun içi overlay çiziyor (harici gizli)</value>
+  </data>
+  <data name="Set_InGame" xml:space="preserve">
+    <value>Oyun içi overlay (mod B)</value>
+  </data>
+  <data name="Set_InGameMode" xml:space="preserve">
+    <value>Oyun içinde çizim</value>
+  </data>
+  <data name="InGameMode_Disabled" xml:space="preserve">
+    <value>Kapalı (her zaman harici overlay)</value>
+  </data>
+  <data name="InGameMode_WhitelistOnly" xml:space="preserve">
+    <value>Yalnızca izin verilen profillerde</value>
+  </data>
+  <data name="InGameMode_AllowAll" xml:space="preserve">
+    <value>Tüm oyunlarda (anti-cheat hariç)</value>
+  </data>
+  <data name="Set_InGameStatus" xml:space="preserve">
+    <value>Şu anki oyun</value>
+  </data>
+  <data name="Set_VulkanLayer" xml:space="preserve">
+    <value>Vulkan oyunları için katmanı etkinleştir</value>
+  </data>
+  <data name="Set_VulkanLayerHint" xml:space="preserve">
+    <value>Açıkken Vulkan yükleyicisi katmanı tüm Vulkan uygulamalarına yükler; katman yalnızca izin verilen ve anti-cheat içermeyen oyunlarda çizer, diğerlerinde çağrıları dokunmadan iletir. Değişiklik oyun yeniden başlatılınca geçerli olur.</value>
+  </data>
+  <data name="Set_HookBlacklist" xml:space="preserve">
+    <value>Engellenen oyunlar (virgülle, ör. oyun.exe)</value>
+  </data>
+  <data name="Set_HookBuiltIn" xml:space="preserve">
+    <value>Her zaman engelli (anti-cheat kullanan oyunlar)</value>
+  </data>
+  <data name="Set_InGameHint" xml:space="preserve">
+    <value>Oyun içi çizim, overlay'i oyunun kendi karelerine ekler: özel tam ekranda da görünür. Anti-cheat bileşeni bulunan oyunlara asla yüklenmez; bu oyunlarda ve her hata durumunda harici overlay (mod A) kullanılır.</value>
+  </data>
+  <data name="InGame_NoGame" xml:space="preserve">
+    <value>Oyun algılanmadı</value>
+  </data>
+  <data name="InGame_Disabled" xml:space="preserve">
+    <value>Oyun içi çizim kapalı</value>
+  </data>
+  <data name="InGame_NotWhitelisted" xml:space="preserve">
+    <value>{0}: profilde oyun içi çizim kapalı, harici overlay kullanılıyor</value>
+  </data>
+  <data name="InGame_Blocked" xml:space="preserve">
+    <value>{0}: engelli listede, harici overlay kullanılıyor</value>
+  </data>
+  <data name="InGame_AntiCheat" xml:space="preserve">
+    <value>{0}: anti-cheat algılandı ({1}), harici overlay kullanılıyor</value>
+  </data>
+  <data name="InGame_AccessDenied" xml:space="preserve">
+    <value>{0}: oyun yönetici olarak ya da korumalı çalışıyor, harici overlay kullanılıyor</value>
+  </data>
+  <data name="InGame_Unsupported" xml:space="preserve">
+    <value>{0}: {1} desteklenmiyor, harici overlay kullanılıyor</value>
+  </data>
+  <data name="InGame_Failed" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="InGame_Injecting" xml:space="preserve">
+    <value>{0}: oyun içi overlay hazırlanıyor…</value>
+  </data>
+  <data name="InGame_Waiting" xml:space="preserve">
+    <value>{0}: oyun içi overlay yüklendi, ilk kare bekleniyor</value>
+  </data>
+  <data name="InGame_Active" xml:space="preserve">
+    <value>{0}: oyun içinde çiziliyor ({1}) · {2} FPS · {3} ms/kare</value>
+  </data>
+  <data name="InGame_Hidden" xml:space="preserve">
+    <value>{0}: oyun içi overlay gizli ({1})</value>
+  </data>
+  <data name="InGame_VulkanNeedsLayer" xml:space="preserve">
+    <value>{0}: Vulkan/OpenGL oyunu; oyun içi çizim için Vulkan katmanını açın (harici overlay kullanılıyor)</value>
+  </data>
+  <data name="InGame_VulkanRestart" xml:space="preserve">
+    <value>{0}: Vulkan katmanı oyun yeniden başlatılınca devreye girer</value>
+  </data>
+  <data name="InGame_NotFound" xml:space="preserve">
+    <value>ZeloraPulse.Injector.exe / ZeloraPulse.RenderHook.dll bulunamadı</value>
+  </data>
+  <data name="Toast_InGameActive" xml:space="preserve">
+    <value>Oyun içi overlay etkin: {0}</value>
+  </data>
+  <data name="Prof_InGameOverlay" xml:space="preserve">
+    <value>Bu oyunda oyun içi çizim (mod B)</value>
+  </data>
+  <data name="Prof_InGameOverlayHint" xml:space="preserve">
+    <value>Anti-cheat kullanan oyunlarda yok sayılır; harici overlay kullanılır.</value>
+  </data>
+  <data name="Action_ToggleBenchmark" xml:space="preserve">
+    <value>Benchmark kaydını başlat / durdur</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark kaydı</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Otomatik durdurma (0 = kısayolla durdur)</value>
+  </data>
+  <data name="Bench_Hint" xml:space="preserve">
+    <value>Kısayol (varsayılan Ctrl+Shift+B) oyun içindeyken de çalışır. Kare süreleri, sensörler ve özet veri klasöründeki benchmarks altına CSV + JSON olarak yazılır. Kare kaydı için motor yönetici olarak çalışmalıdır.</value>
+  </data>
+  <data name="Bench_Start" xml:space="preserve">
+    <value>Kaydı başlat</value>
+  </data>
+  <data name="Bench_Stop" xml:space="preserve">
+    <value>Kaydı durdur</value>
+  </data>
+  <data name="Bench_OpenFolder" xml:space="preserve">
+    <value>Kayıt klasörü</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Son kayıt</value>
+  </data>
+  <data name="Bench_LastSummary" xml:space="preserve">
+    <value>{0} · {1} s · ORT {2} FPS · %1 {3} · %0.1 {4} · {5} takılma</value>
+  </data>
+  <data name="Bench_Started" xml:space="preserve">
+    <value>Benchmark başladı: {0}</value>
+  </data>
+  <data name="Bench_Saved" xml:space="preserve">
+    <value>Benchmark kaydedildi · ORT {0} FPS · %1 {1} FPS</value>
+  </data>
+  <data name="Bench_NoGame" xml:space="preserve">
+    <value>Benchmark: kare üreten oyun algılanmadı</value>
+  </data>
+  <data name="Bench_NoFrames" xml:space="preserve">
+    <value>Benchmark: kare kaydedilmedi (motoru yönetici olarak çalıştırın)</value>
+  </data>
+  <data name="Bench_WriteFailed" xml:space="preserve">
+    <value>Benchmark kaydedilemedi: {0}</value>
+  </data>
+  <data name="Bench_RecLabel" xml:space="preserve">
+    <value>KAYIT</value>
+  </data>
+  <data name="Nav_Benchmarks" xml:space="preserve">
+    <value>Benchmark Analizi</value>
+  </data>
+  <data name="BenchA_Hint" xml:space="preserve">
+    <value>Kayıtlı benchmark'ları inceleyin, başka bir kayıtla karşılaştırın veya PresentMon CSV dosyası içe aktarın.</value>
+  </data>
+  <data name="BenchA_Import" xml:space="preserve">
+    <value>PresentMon CSV içe aktar</value>
+  </data>
+  <data name="BenchA_Export" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="BenchA_Delete" xml:space="preserve">
+    <value>Kaydı sil</value>
+  </data>
+  <data name="BenchA_DeleteConfirm" xml:space="preserve">
+    <value>'{0}' kaydı ve CSV dosyaları kalıcı olarak silinsin mi?</value>
+  </data>
+  <data name="BenchA_Empty" xml:space="preserve">
+    <value>Henüz kayıt yok. Oyun içindeyken Ctrl+Shift+B ile kayıt başlatın veya PresentMon CSV içe aktarın.</value>
+  </data>
+  <data name="BenchA_CompareWith" xml:space="preserve">
+    <value>Karşılaştır:</value>
+  </data>
+  <data name="BenchA_NoBaseline" xml:space="preserve">
+    <value>— (karşılaştırma yok)</value>
+  </data>
+  <data name="BenchA_Baseline" xml:space="preserve">
+    <value>Karşılaştırılan</value>
+  </data>
+  <data name="BenchA_ThisRun" xml:space="preserve">
+    <value>Bu kayıt</value>
+  </data>
+  <data name="BenchA_Change" xml:space="preserve">
+    <value>Değişim</value>
+  </data>
+  <data name="BenchA_Metric" xml:space="preserve">
+    <value>Metrik</value>
+  </data>
+  <data name="BenchA_Comparison" xml:space="preserve">
+    <value>Karşılaştırma</value>
+  </data>
+  <data name="BenchA_Loading" xml:space="preserve">
+    <value>Yükleniyor…</value>
+  </data>
+  <data name="BenchA_Stutters" xml:space="preserve">
+    <value>Takılma</value>
+  </data>
+  <data name="BenchA_Duration" xml:space="preserve">
+    <value>Süre · kare</value>
+  </data>
+  <data name="BenchA_FrameTime" xml:space="preserve">
+    <value>Kare süresi (ms)</value>
+  </data>
+  <data name="BenchA_FrameTimeChart" xml:space="preserve">
+    <value>Kare süresi (zarf: min / ort / maks, turuncu nokta = takılma)</value>
+  </data>
+  <data name="BenchA_PercentileChart" xml:space="preserve">
+    <value>Yüzdelik eğrisi (ms, %0–99.9)</value>
+  </data>
+  <data name="BenchA_HistogramChart" xml:space="preserve">
+    <value>Kare süresi dağılımı (% kare)</value>
+  </data>
+  <data name="BenchA_SensorChart" xml:space="preserve">
+    <value>Sensörler</value>
+  </data>
+  <data name="BenchA_CsvFilter" xml:space="preserve">
+    <value>CSV dosyası (*.csv)|*.csv</value>
+  </data>
+  <data name="BenchA_Imported" xml:space="preserve">
+    <value>İçe aktarıldı: {0} ({1} kare)</value>
+  </data>
+  <data name="BenchA_ImportFailed" xml:space="preserve">
+    <value>İçe aktarılamadı: {0}</value>
+  </data>
+  <data name="BenchA_Metric_AvgFps" xml:space="preserve">
+    <value>Ortalama FPS</value>
+  </data>
+  <data name="BenchA_Metric_Low1" xml:space="preserve">
+    <value>%1 Low FPS</value>
+  </data>
+  <data name="BenchA_Metric_Low01" xml:space="preserve">
+    <value>%0.1 Low FPS</value>
+  </data>
+  <data name="BenchA_Metric_FrameTimeAvg" xml:space="preserve">
+    <value>Ortalama kare süresi (ms)</value>
+  </data>
+  <data name="BenchA_Metric_P99" xml:space="preserve">
+    <value>Kare süresi P99 (ms)</value>
+  </data>
+  <data name="BenchA_Metric_P999" xml:space="preserve">
+    <value>Kare süresi P99.9 (ms)</value>
+  </data>
+  <data name="BenchA_Metric_StuttersPerMin" xml:space="preserve">
+    <value>Takılma / dk</value>
+  </data>
+  <data name="BenchA_Metric_GpuLoad" xml:space="preserve">
+    <value>GPU yükü ort. (%)</value>
+  </data>
+  <data name="BenchA_Metric_CpuLoad" xml:space="preserve">
+    <value>CPU yükü ort. (%)</value>
+  </data>
+  <data name="BenchA_Metric_GpuTemp" xml:space="preserve">
+    <value>GPU sıcaklığı maks. (°C)</value>
+  </data>
+  <data name="BenchA_Metric_GpuHotspot" xml:space="preserve">
+    <value>GPU hotspot maks. (°C)</value>
+  </data>
+  <data name="BenchA_Metric_GpuPower" xml:space="preserve">
+    <value>GPU gücü ort. (W)</value>
+  </data>
+  <data name="Web_Title" xml:space="preserve">
+    <value>Web eşlikçisi (telefon / tablet)</value>
+  </data>
+  <data name="Web_Enable" xml:space="preserve">
+    <value>Web eşlikçisini çalıştır</value>
+  </data>
+  <data name="Web_Lan" xml:space="preserve">
+    <value>Yerel ağdaki cihazlara aç (kapalıyken yalnızca bu bilgisayar)</value>
+  </data>
+  <data name="Web_AllowControl" xml:space="preserve">
+    <value>Uzaktan kontrole izin ver (overlay, benchmark, profil)</value>
+  </data>
+  <data name="Web_Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="Web_Urls" xml:space="preserve">
+    <value>Bağlantı adresleri (belirteç dahil)</value>
+  </data>
+  <data name="Web_Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Web_Copied" xml:space="preserve">
+    <value>Bağlantı panoya kopyalandı</value>
+  </data>
+  <data name="Web_NewToken" xml:space="preserve">
+    <value>Yeni belirteç (tüm cihazların erişimini kaldırır)</value>
+  </data>
+  <data name="Web_Hint" xml:space="preserve">
+    <value>Bağlantıyı yalnızca güvendiğiniz cihazlarda açın; belirteci bilen herkes verileri görebilir. Yerel ağ seçeneğinde Windows Güvenlik Duvarı ilk seferde izin isteyebilir. Bağlantı şifrelenmez (HTTP): yalnızca evdeki/güvenilir ağlarda kullanın.</value>
+  </data>
+  <data name="Web_StatusOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="Web_StatusRunning" xml:space="preserve">
+    <value>Çalışıyor · port {0} · {1} cihaz bağlı</value>
+  </data>
+  <data name="Web_StatusError" xml:space="preserve">
+    <value>Başlatılamadı: {0}</value>
+  </data>
+  <data name="Web_PortInUse" xml:space="preserve">
+    <value>{0} portu başka bir uygulama tarafından kullanılıyor</value>
+  </data>
+  <data name="Web_Subtitle" xml:space="preserve">
+    <value>Web eşlikçisi</value>
+  </data>
+  <data name="Web_Connected" xml:space="preserve">
+    <value>Canlı</value>
+  </data>
+  <data name="Web_Stale" xml:space="preserve">
+    <value>Motor yanıt vermiyor</value>
+  </data>
+  <data name="Web_Disconnected" xml:space="preserve">
+    <value>Bağlantı kesildi, yeniden bağlanılıyor…</value>
+  </data>
+  <data name="Web_EngineOff" xml:space="preserve">
+    <value>Telemetri motoru çalışmıyor</value>
+  </data>
+  <data name="Web_TabLive" xml:space="preserve">
+    <value>Canlı</value>
+  </data>
+  <data name="Web_TabRuns" xml:space="preserve">
+    <value>Kayıtlar</value>
+  </data>
+  <data name="Web_Target" xml:space="preserve">
+    <value>Oyun</value>
+  </data>
+  <data name="Web_NoGame" xml:space="preserve">
+    <value>Oyun algılanmadı</value>
+  </data>
+  <data name="Web_FrameTime" xml:space="preserve">
+    <value>Kare süresi (ms)</value>
+  </data>
+  <data name="Web_Controls" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="Web_ShowOverlay" xml:space="preserve">
+    <value>Overlay'i göster</value>
+  </data>
+  <data name="Web_HideOverlay" xml:space="preserve">
+    <value>Overlay'i gizle</value>
+  </data>
+  <data name="Web_StartBenchmark" xml:space="preserve">
+    <value>Benchmark başlat</value>
+  </data>
+  <data name="Web_StopBenchmark" xml:space="preserve">
+    <value>Benchmark durdur</value>
+  </data>
+  <data name="Web_PrevProfile" xml:space="preserve">
+    <value>Önceki profil</value>
+  </data>
+  <data name="Web_NextProfile" xml:space="preserve">
+    <value>Sonraki profil</value>
+  </data>
+  <data name="Web_MuteAlerts" xml:space="preserve">
+    <value>Uyarı sesi aç/kapat</value>
+  </data>
+  <data name="Web_Runs" xml:space="preserve">
+    <value>Benchmark kayıtları</value>
+  </data>
+  <data name="Web_NoRuns" xml:space="preserve">
+    <value>Henüz kayıt yok.</value>
+  </data>
+  <data name="Web_RunFrameTime" xml:space="preserve">
+    <value>Kare süresi (ms)</value>
+  </data>
+  <data name="Web_RunPercentile" xml:space="preserve">
+    <value>Yüzdelik eğrisi (ms)</value>
+  </data>
+  <data name="Web_RunFps" xml:space="preserve">
+    <value>FPS (1 sn)</value>
+  </data>
+  <data name="Web_Avg" xml:space="preserve">
+    <value>Ort. FPS</value>
+  </data>
+  <data name="Web_Low1" xml:space="preserve">
+    <value>%1 Low</value>
+  </data>
+  <data name="Web_Low01" xml:space="preserve">
+    <value>%0.1 Low</value>
+  </data>
+  <data name="Web_P99" xml:space="preserve">
+    <value>P99</value>
+  </data>
+  <data name="Web_Stutters" xml:space="preserve">
+    <value>Takılma</value>
+  </data>
+  <data name="Web_Duration" xml:space="preserve">
+    <value>Süre</value>
+  </data>
+  <data name="Web_ActionFailed" xml:space="preserve">
+    <value>İşlem yapılamadı (oyun yok veya kontrol kapalı).</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>Hakkında</value>
+  </data>
+  <data name="About_Hint" xml:space="preserve">
+    <value>Sürüm, lisans ve üçüncü parti bileşenler</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>PC oyunları için performans overlay'i ve telemetri paketi</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="About_Build" xml:space="preserve">
+    <value>Derleme</value>
+  </data>
+  <data name="About_Runtime" xml:space="preserve">
+    <value>.NET çalışma zamanı</value>
+  </data>
+  <data name="About_Os" xml:space="preserve">
+    <value>İşletim sistemi</value>
+  </data>
+  <data name="About_Ipc" xml:space="preserve">
+    <value>IPC protokolü</value>
+  </data>
+  <data name="About_InstallFolder" xml:space="preserve">
+    <value>Kurulum klasörü</value>
+  </data>
+  <data name="About_DataFolder" xml:space="preserve">
+    <value>Veri klasörü</value>
+  </data>
+  <data name="About_CopyInfo" xml:space="preserve">
+    <value>Bilgileri kopyala</value>
+  </data>
+  <data name="About_Copied" xml:space="preserve">
+    <value>Sürüm bilgileri panoya kopyalandı.</value>
+  </data>
+  <data name="About_ProjectPage" xml:space="preserve">
+    <value>Proje sayfası</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Lisans</value>
+  </data>
+  <data name="About_LicenseSummary" xml:space="preserve">
+    <value>Zelora Pulse, Apache License 2.0 ile lisanslanmıştır. Yazılım "OLDUĞU GİBİ", hiçbir garanti olmaksızın sunulur; kullanım, değiştirme ve dağıtım koşulları lisans metnindedir.</value>
+  </data>
+  <data name="About_ShowLicense" xml:space="preserve">
+    <value>Lisans metnini göster</value>
+  </data>
+  <data name="About_OpenLicenses" xml:space="preserve">
+    <value>Lisans dosyalarını aç</value>
+  </data>
+  <data name="About_ThirdParty" xml:space="preserve">
+    <value>Üçüncü parti bileşenler</value>
+  </data>
+  <data name="About_ThirdPartyHint" xml:space="preserve">
+    <value>Zelora Pulse aşağıdaki açık kaynak bileşenleri kullanır. Lisans metnini açmak için bir satıra tıklayın.</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="About_TabLicense" xml:space="preserve">
+    <value>Apache 2.0 Lisansı</value>
+  </data>
+  <data name="About_ColComponent" xml:space="preserve">
+    <value>Bileşen</value>
+  </data>
+  <data name="About_ColUsage" xml:space="preserve">
+    <value>Kullanım</value>
+  </data>
+  <data name="About_ColShipping" xml:space="preserve">
+    <value>Dağıtım</value>
+  </data>
+  <data name="About_ThirdPartySummary" xml:space="preserve">
+    <value>Kullanılan açık kaynak bileşenler, sürümleri ve lisansları.</value>
+  </data>
+  <data name="About_ShowThirdParty" xml:space="preserve">
+    <value>Üçüncü parti lisansları göster</value>
+  </data>
+  <data name="Set_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Set_ThemeHint" xml:space="preserve">
+    <value>Her renk teması gündüz ve gece modunda çalışır. Tema hemen uygulanır.</value>
+  </data>
+  <data name="Set_Appearance" xml:space="preserve">
+    <value>Gündüz / gece</value>
+  </data>
+  <data name="Appearance_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Appearance_Day" xml:space="preserve">
+    <value>Gündüz</value>
+  </data>
+  <data name="Appearance_Night" xml:space="preserve">
+    <value>Gece</value>
+  </data>
+  <data name="Theme_pulse" xml:space="preserve">
+    <value>Pulse</value>
+  </data>
+  <data name="Theme_nebula" xml:space="preserve">
+    <value>Nebula</value>
+  </data>
+  <data name="Theme_glacier" xml:space="preserve">
+    <value>Glacier</value>
+  </data>
+  <data name="Theme_aurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="Theme_crimson" xml:space="preserve">
+    <value>Crimson</value>
+  </data>
+  <data name="ThemeDesc_pulse" xml:space="preserve">
+    <value>Antrasit, turuncu ve neon mavi (varsayılan)</value>
+  </data>
+  <data name="ThemeDesc_nebula" xml:space="preserve">
+    <value>Gece mavisi, neon mor ve gül</value>
+  </data>
+  <data name="ThemeDesc_glacier" xml:space="preserve">
+    <value>Soğuk arduvaz ve buz mavisi</value>
+  </data>
+  <data name="ThemeDesc_aurora" xml:space="preserve">
+    <value>Koyu petrol ve zümrüt yeşili</value>
+  </data>
+  <data name="ThemeDesc_crimson" xml:space="preserve">
+    <value>Koyu şarap ve gül kurusu</value>
+  </data>
+  <data name="Editor_ArrangeVertical" xml:space="preserve">
+    <value>Dikey diz</value>
+  </data>
+  <data name="Editor_ArrangeHorizontal" xml:space="preserve">
+    <value>Yatay diz</value>
+  </data>
+  <data name="Editor_ArrangeVerticalHint" xml:space="preserve">
+    <value>Widget'ları tek sütunda alt alta dizer ve tuvali sığdırır (geri alınabilir)</value>
+  </data>
+  <data name="Editor_ArrangeHorizontalHint" xml:space="preserve">
+    <value>Widget'ları tek satırda yan yana dizer; ekranın üstü veya altı için çubuk düzeni (geri alınabilir)</value>
+  </data>
+  <data name="Prop_BackgroundOpacity" xml:space="preserve">
+    <value>Arka plan</value>
+  </data>
+  <data name="Prop_BackgroundOpacityHint" xml:space="preserve">
+    <value>Arka plan panelinin yoğunluğu: %0 kapalı, %100 seçilen renk olduğu gibi. Yazılar düşük değerlerde gölgeyle okunur kalır.</value>
+  </data>
+  <data name="About_OsComponents" xml:space="preserve">
+    <value>Windows SDK, DirectX, Direct2D, DirectComposition, ETW ve Segoe yazı tipleri işletim sisteminin parçasıdır; genel API'leri üzerinden kullanılır ve dağıtılmaz.</value>
+  </data>
+  <data name="About_Ship_Compiled" xml:space="preserve">
+    <value>Pakete derlenmiş</value>
+  </data>
+  <data name="About_Ship_BuildOnly" xml:space="preserve">
+    <value>Yalnızca derleme zamanı</value>
+  </data>
+  <data name="About_Ship_Separate" xml:space="preserve">
+    <value>Ayrıca kurulur</value>
+  </data>
+  <data name="About_Use_ImGui" xml:space="preserve">
+    <value>Oyun içi overlay arayüzü (RenderHook)</value>
+  </data>
+  <data name="About_Use_Stb" xml:space="preserve">
+    <value>Yazı tipi atlası ve metin düzeni (Dear ImGui içinde)</value>
+  </data>
+  <data name="About_Use_Vulkan" xml:space="preserve">
+    <value>Vulkan katmanı başlık dosyaları</value>
+  </data>
+  <data name="About_Use_DotNet" xml:space="preserve">
+    <value>Kontrol paneli ve web eşlikçisi</value>
+  </data>
+  <data name="About_LicenseMissing" xml:space="preserve">
+    <value>Lisans metni bulunamadı.</value>
+  </data>
+  <data name="Upd_Title" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="Upd_AutoCheck" xml:space="preserve">
+    <value>Açılışta ve 6 saatte bir yeni sürümü denetle</value>
+  </data>
+  <data name="Upd_Hint" xml:space="preserve">
+    <value>Kurulum her zaman onayınızla yapılır. Tek dosya exe kendi yerinde değiştirilir; masaüstündeki dosya ve kısayollar çalışmaya devam eder.</value>
+  </data>
+  <data name="Upd_CheckNow" xml:space="preserve">
+    <value>Şimdi denetle</value>
+  </data>
+  <data name="Upd_Install" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="Upd_Notes" xml:space="preserve">
+    <value>Sürüm notları</value>
+  </data>
+  <data name="Upd_Later" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="Upd_Idle" xml:space="preserve">
+    <value>Yüklü sürüm: v{0}.</value>
+  </data>
+  <data name="Upd_Checking" xml:space="preserve">
+    <value>Yeni sürüm denetleniyor…</value>
+  </data>
+  <data name="Upd_UpToDate" xml:space="preserve">
+    <value>Zelora Pulse güncel (v{0}).</value>
+  </data>
+  <data name="Upd_Available" xml:space="preserve">
+    <value>Yeni sürüm hazır: v{0} (yüklü: v{1}).</value>
+  </data>
+  <data name="Upd_FolderMode" xml:space="preserve">
+    <value>Bu kurulum klasör paketinden çalışıyor; Güncelle indirme sayfasını açar.</value>
+  </data>
+  <data name="Upd_Banner" xml:space="preserve">
+    <value>Zelora Pulse v{0} yayımlandı. Şimdi güncellemek ister misiniz?</value>
+  </data>
+  <data name="Upd_Downloading" xml:space="preserve">
+    <value>İndiriliyor… %{0}</value>
+  </data>
+  <data name="Upd_Installing" xml:space="preserve">
+    <value>Kuruluyor; uygulama yeniden başlatılacak…</value>
+  </data>
+  <data name="Upd_Updated" xml:space="preserve">
+    <value>Zelora Pulse v{0} sürümüne güncellendi.</value>
+  </data>
+  <data name="Upd_Failed" xml:space="preserve">
+    <value>Güncelleme yapılamadı: {0}</value>
+  </data>
+  <data name="Upd_CheckFailed" xml:space="preserve">
+    <value>Yeni sürüm denetlenemedi: {0}</value>
+  </data>
+  <data name="Upd_NotWritable" xml:space="preserve">
+    <value>Uygulamanın klasörüne yazılamıyor ({0}). Exe'yi masaüstü gibi yazılabilir bir klasöre taşıyın.</value>
+  </data>
+  <data name="Upd_ErrChecksum" xml:space="preserve">
+    <value>indirilen dosyanın SHA-256 değeri eşleşmedi; dosya kurulmadı</value>
+  </data>
+  <data name="Upd_ErrNoChecksums" xml:space="preserve">
+    <value>sürümde SHA256SUMS.txt yok; güvenlik için kurulmadı</value>
+  </data>
+  <data name="Upd_ErrNoAsset" xml:space="preserve">
+    <value>sürümde tek dosya exe bulunamadı</value>
+  </data>
+  <data name="Upd_ErrIncomplete" xml:space="preserve">
+    <value>indirme yarım kaldı</value>
+  </data>
+  <data name="Upd_ErrNetwork" xml:space="preserve">
+    <value>GitHub'a ulaşılamadı</value>
+  </data>
+  <data name="Metric_FpsInstant" xml:space="preserve">
+    <value>FPS (anlık)</value>
+  </data>
+  <data name="MetricShort_FpsInstant" xml:space="preserve">
+    <value>FPS</value>
+  </data>
+  <data name="Metric_FpsAverage" xml:space="preserve">
+    <value>FPS (ortalama)</value>
+  </data>
+  <data name="MetricShort_FpsAverage" xml:space="preserve">
+    <value>ORT</value>
+  </data>
+  <data name="Metric_FpsLow1" xml:space="preserve">
+    <value>%1 Low</value>
+  </data>
+  <data name="MetricShort_FpsLow1" xml:space="preserve">
+    <value>%1</value>
+  </data>
+  <data name="Metric_FpsLow01" xml:space="preserve">
+    <value>%0.1 Low</value>
+  </data>
+  <data name="MetricShort_FpsLow01" xml:space="preserve">
+    <value>%0.1</value>
+  </data>
+  <data name="Metric_FrameTime" xml:space="preserve">
+    <value>Kare süresi</value>
+  </data>
+  <data name="MetricShort_FrameTime" xml:space="preserve">
+    <value>FT</value>
+  </data>
+  <data name="Metric_FrameTimeAvg" xml:space="preserve">
+    <value>Kare süresi (ort.)</value>
+  </data>
+  <data name="MetricShort_FrameTimeAvg" xml:space="preserve">
+    <value>FT ORT</value>
+  </data>
+  <data name="Metric_FrameTimeP99" xml:space="preserve">
+    <value>Kare süresi P99</value>
+  </data>
+  <data name="MetricShort_FrameTimeP99" xml:space="preserve">
+    <value>P99</value>
+  </data>
+  <data name="Metric_FrameTimeP999" xml:space="preserve">
+    <value>Kare süresi P99.9</value>
+  </data>
+  <data name="MetricShort_FrameTimeP999" xml:space="preserve">
+    <value>P99.9</value>
+  </data>
+  <data name="Metric_PresentApi" xml:space="preserve">
+    <value>Present API süresi</value>
+  </data>
+  <data name="MetricShort_PresentApi" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="Metric_StuttersWindow" xml:space="preserve">
+    <value>Takılmalar (pencere)</value>
+  </data>
+  <data name="MetricShort_StuttersWindow" xml:space="preserve">
+    <value>TAKILMA</value>
+  </data>
+  <data name="Metric_CpuLoad" xml:space="preserve">
+    <value>CPU yükü</value>
+  </data>
+  <data name="MetricShort_CpuLoad" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Metric_CpuMaxCoreLoad" xml:space="preserve">
+    <value>CPU en yoğun çekirdek</value>
+  </data>
+  <data name="MetricShort_CpuMaxCoreLoad" xml:space="preserve">
+    <value>CPU MAKS</value>
+  </data>
+  <data name="Metric_CpuClockAvg" xml:space="preserve">
+    <value>CPU saati (ort.)</value>
+  </data>
+  <data name="MetricShort_CpuClockAvg" xml:space="preserve">
+    <value>CPU MHz</value>
+  </data>
+  <data name="Metric_CpuClockMax" xml:space="preserve">
+    <value>CPU saati (maks.)</value>
+  </data>
+  <data name="MetricShort_CpuClockMax" xml:space="preserve">
+    <value>CPU MHz</value>
+  </data>
+  <data name="Metric_CpuPackageTemp" xml:space="preserve">
+    <value>CPU paket sıcaklığı</value>
+  </data>
+  <data name="MetricShort_CpuPackageTemp" xml:space="preserve">
+    <value>CPU °C</value>
+  </data>
+  <data name="Metric_CpuMaxCoreTemp" xml:space="preserve">
+    <value>CPU en sıcak çekirdek</value>
+  </data>
+  <data name="MetricShort_CpuMaxCoreTemp" xml:space="preserve">
+    <value>ÇEKİRDEK °C</value>
+  </data>
+  <data name="Metric_CpuPackagePower" xml:space="preserve">
+    <value>CPU paket gücü</value>
+  </data>
+  <data name="MetricShort_CpuPackagePower" xml:space="preserve">
+    <value>CPU W</value>
+  </data>
+  <data name="Metric_GpuLoad" xml:space="preserve">
+    <value>GPU yükü</value>
+  </data>
+  <data name="MetricShort_GpuLoad" xml:space="preserve">
+    <value>GPU</value>
+  </data>
+  <data name="Metric_GpuCoreClock" xml:space="preserve">
+    <value>GPU çekirdek saati</value>
+  </data>
+  <data name="MetricShort_GpuCoreClock" xml:space="preserve">
+    <value>GPU MHz</value>
+  </data>
+  <data name="Metric_GpuMemClock" xml:space="preserve">
+    <value>GPU bellek saati</value>
+  </data>
+  <data name="MetricShort_GpuMemClock" xml:space="preserve">
+    <value>VRAM MHz</value>
+  </data>
+  <data name="Metric_GpuTemp" xml:space="preserve">
+    <value>GPU sıcaklığı</value>
+  </data>
+  <data name="MetricShort_GpuTemp" xml:space="preserve">
+    <value>GPU °C</value>
+  </data>
+  <data name="Metric_GpuHotspot" xml:space="preserve">
+    <value>GPU hotspot</value>
+  </data>
+  <data name="MetricShort_GpuHotspot" xml:space="preserve">
+    <value>HOTSPOT</value>
+  </data>
+  <data name="Metric_GpuMemJunction" xml:space="preserve">
+    <value>GPU bellek bağlantı sıcaklığı</value>
+  </data>
+  <data name="MetricShort_GpuMemJunction" xml:space="preserve">
+    <value>VRAM °C</value>
+  </data>
+  <data name="Metric_GpuPower" xml:space="preserve">
+    <value>GPU gücü</value>
+  </data>
+  <data name="MetricShort_GpuPower" xml:space="preserve">
+    <value>GPU W</value>
+  </data>
+  <data name="Metric_GpuPowerLimitPct" xml:space="preserve">
+    <value>GPU güç limiti kullanımı</value>
+  </data>
+  <data name="MetricShort_GpuPowerLimitPct" xml:space="preserve">
+    <value>GÜÇ %</value>
+  </data>
+  <data name="Metric_GpuFanRpm" xml:space="preserve">
+    <value>GPU fan hızı</value>
+  </data>
+  <data name="MetricShort_GpuFanRpm" xml:space="preserve">
+    <value>FAN</value>
+  </data>
+  <data name="Metric_GpuFanPct" xml:space="preserve">
+    <value>GPU fan yüzdesi</value>
+  </data>
+  <data name="MetricShort_GpuFanPct" xml:space="preserve">
+    <value>FAN %</value>
+  </data>
+  <data name="Metric_GpuVramUsed" xml:space="preserve">
+    <value>VRAM kullanımı</value>
+  </data>
+  <data name="MetricShort_GpuVramUsed" xml:space="preserve">
+    <value>VRAM</value>
+  </data>
+  <data name="Metric_GpuVramPct" xml:space="preserve">
+    <value>VRAM doluluğu</value>
+  </data>
+  <data name="MetricShort_GpuVramPct" xml:space="preserve">
+    <value>VRAM %</value>
+  </data>
+  <data name="Metric_GpuMemControllerLoad" xml:space="preserve">
+    <value>GPU bellek denetleyici yükü</value>
+  </data>
+  <data name="MetricShort_GpuMemControllerLoad" xml:space="preserve">
+    <value>MC %</value>
+  </data>
+  <data name="Metric_MemUsed" xml:space="preserve">
+    <value>RAM kullanımı</value>
+  </data>
+  <data name="MetricShort_MemUsed" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="Metric_MemLoad" xml:space="preserve">
+    <value>RAM doluluğu</value>
+  </data>
+  <data name="MetricShort_MemLoad" xml:space="preserve">
+    <value>RAM %</value>
+  </data>
+  <data name="Metric_MemPageFaults" xml:space="preserve">
+    <value>Sayfa hataları</value>
+  </data>
+  <data name="MetricShort_MemPageFaults" xml:space="preserve">
+    <value>PF</value>
+  </data>
+  <data name="Metric_MemHardFaults" xml:space="preserve">
+    <value>Sert sayfa hataları</value>
+  </data>
+  <data name="MetricShort_MemHardFaults" xml:space="preserve">
+    <value>HPF</value>
+  </data>
+  <data name="Metric_DiskRead" xml:space="preserve">
+    <value>Disk okuma</value>
+  </data>
+  <data name="MetricShort_DiskRead" xml:space="preserve">
+    <value>DİSK O</value>
+  </data>
+  <data name="Metric_DiskWrite" xml:space="preserve">
+    <value>Disk yazma</value>
+  </data>
+  <data name="MetricShort_DiskWrite" xml:space="preserve">
+    <value>DİSK Y</value>
+  </data>
+  <data name="Metric_DiskActive" xml:space="preserve">
+    <value>Disk etkinliği</value>
+  </data>
+  <data name="MetricShort_DiskActive" xml:space="preserve">
+    <value>DİSK %</value>
+  </data>
+  <data name="Metric_NetPing" xml:space="preserve">
+    <value>Ping</value>
+  </data>
+  <data name="MetricShort_NetPing" xml:space="preserve">
+    <value>PING</value>
+  </data>
+  <data name="Metric_NetJitter" xml:space="preserve">
+    <value>Jitter</value>
+  </data>
+  <data name="MetricShort_NetJitter" xml:space="preserve">
+    <value>JITTER</value>
+  </data>
+  <data name="Metric_NetLoss" xml:space="preserve">
+    <value>Paket kaybı</value>
+  </data>
+  <data name="MetricShort_NetLoss" xml:space="preserve">
+    <value>KAYIP</value>
+  </data>
+  <data name="Metric_NetDown" xml:space="preserve">
+    <value>İndirme</value>
+  </data>
+  <data name="MetricShort_NetDown" xml:space="preserve">
+    <value>↓</value>
+  </data>
+  <data name="Metric_NetUp" xml:space="preserve">
+    <value>Yükleme</value>
+  </data>
+  <data name="MetricShort_NetUp" xml:space="preserve">
+    <value>↑</value>
+  </data>
+</root>

@@ -1,5 +1,5 @@
 // =====================================================================================
-//  Zelora Tuner - native string table (TR / EN / DE)
+//  Zelora Pulse - native string table (TR / EN / DE)
 //  Used by the native console tools. The C# DesktopHub uses .resx resources with the
 //  same keys (StrId names) so translations stay aligned across the product.
 // =====================================================================================
@@ -79,12 +79,12 @@ enum class StrId : std::size_t {
 using Row = std::array<std::wstring_view, 3>;  // TR, EN, DE
 
 inline constexpr std::array<Row, static_cast<std::size_t>(StrId::Count)> kTable = {{
-    {L"ZELORA TUNER", L"ZELORA TUNER", L"ZELORA TUNER"},
+    {L"ZELORA PULSE", L"ZELORA PULSE", L"ZELORA PULSE"},
     {L"Telemetri Test Konsolu", L"Telemetry Test Console", L"Telemetrie-Testkonsole"},
     {L"Telemetri Motoru", L"Telemetry Engine", L"Telemetrie-Engine"},
-    {L"Telemetri motoru bekleniyor (ZeloraTuner.TelemetryHost.exe çalışıyor mu?)",
-     L"Waiting for the telemetry engine (is ZeloraTuner.TelemetryHost.exe running?)",
-     L"Warte auf die Telemetrie-Engine (läuft ZeloraTuner.TelemetryHost.exe?)"},
+    {L"Telemetri motoru bekleniyor (ZeloraPulse.TelemetryHost.exe çalışıyor mu?)",
+     L"Waiting for the telemetry engine (is ZeloraPulse.TelemetryHost.exe running?)",
+     L"Warte auf die Telemetrie-Engine (läuft ZeloraPulse.TelemetryHost.exe?)"},
     {L"Motor: Çalışıyor", L"Engine: Running", L"Engine: Läuft"},
     {L"Motor: Durdu", L"Engine: Stopped", L"Engine: Gestoppt"},
     {L"Motor: Yanıt vermiyor", L"Engine: Not responding", L"Engine: Reagiert nicht"},

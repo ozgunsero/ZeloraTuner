@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\..\build\ZeloraPulse.Managed.props" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ZeloraPulse.Companion</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraPulse.Core\ZeloraPulse.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The web UI ships inside the assembly: the server never reads files from disk. -->
+    <EmbeddedResource Include="wwwroot\**\*" LogicalName="wwwroot/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
